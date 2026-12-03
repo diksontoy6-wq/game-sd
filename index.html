@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Petualang SD (Kelas 1–6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi ramah anak SD & elegan pada layar sentuh maupun komputer */
+    :root {
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(186, 230, 253, 0.58) 0%, transparent 38%),
+        radial-gradient(circle at 92% 10%, rgba(254, 240, 138, 0.52) 0%, transparent 40%),
+        radial-gradient(circle at 84% 90%, rgba(187, 247, 208, 0.55) 0%, transparent 42%),
+        linear-gradient(155deg, #fffdf9 0%, #f0f9ff 50%, #f0fdf4 100%);
+      min-height: 100vh;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(12px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes softShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .animate-panel {
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-float {
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+
+    .animate-shake {
+      animation: softShake 0.34s ease-in-out;
+    }
+
+    .portal-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 42px -18px rgba(15, 23, 42, 0.13),
+        0 4px 14px -4px rgba(2, 132, 199, 0.06);
+    }
+
+    .btn-touch {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-touch:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn-touch:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-touch:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .choice-card {
+      box-shadow: 0 5px 0 rgba(148, 163, 184, 0.22), 0 10px 22px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .choice-card:hover:not(:disabled) {
+      box-shadow: 0 7px 0 rgba(14, 165, 233, 0.3), 0 14px 26px -8px rgba(2, 132, 199, 0.15);
+    }
+
+    .choice-card:active:not(:disabled) {
+      box-shadow: 0 2px 0 rgba(148, 163, 184, 0.22), 0 5px 12px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .choice-correct {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+      border-color: #10b981 !important;
+      color: #064e3b !important;
+      box-shadow: 0 5px 0 rgba(16, 185, 129, 0.35), 0 12px 24px -6px rgba(5, 150, 105, 0.2) !important;
+    }
+
+    .choice-wrong {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+      border-color: #f43f5e !important;
+      color: #881337 !important;
+      box-shadow: 0 5px 0 rgba(244, 63, 94, 0.3), 0 12px 24px -6px rgba(225, 29, 72, 0.15) !important;
+    }
+
+    .choice-reveal {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+      border-color: #22c55e !important;
+      color: #14532d !important;
+    }
+
+    .choice-dimmed {
+      opacity: 0.62;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+  <!-- Dekorasi lokal aman menggunakan SVG & Emoji saja -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <svg class="hidden lg:block absolute top-14 left-8 w-24 h-24 text-sky-400/20 animate-float" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="50" cy="50" r="36" />
+      <path d="M18 50h64M50 18v64" />
+    </svg>
+    <svg class="hidden lg:block absolute bottom-14 right-10 w-24 h-24 text-emerald-500/20 animate-float" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+      <polygon points="50,12 86,32 86,68 50,88 14,68 14,32" />
+      <circle cx="50" cy="50" r="13" />
+    </svg>
+  </div>
+
+  <!-- Wadah Utama Aplikasi -->
+  <div class="min-h-screen w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
+    <!-- ==================== HEADER UTAMA ==================== -->
+    <header class="portal-card rounded-3xl px-4 py-3.5 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 via-teal-500 to-emerald-500 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-md shadow-sky-200/80 shrink-0" aria-hidden="true">
+          🎒
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-display text-lg sm:text-2xl font-bold tracking-tight text-slate-900">
+              Portal Petualang SD (Kelas 1–6)
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+              Aman &amp; Ramah Anak
+            </span>
+          </div>
+          <p id="headerSubtitle" class="text-xs sm:text-sm font-semibold text-slate-600">
+            Pilih Kelas (1–6) &amp; Mata Pelajaran untuk mulai berpetualang • 10 Poin / Soal
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+        <button
+          id="btnChangeClassMapel"
+          type="button"
+          class="btn-touch px-3.5 py-2.5 rounded-2xl border-2 border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-900 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+        >
+          <span aria-hidden="true">🏫</span>
+          <span>Ganti Kelas / Mapel</span>
+        </button>
+
+        <button
+          id="soundToggleBtn"
+          type="button"
+          class="btn-touch px-3.5 py-2.5 rounded-2xl border-2 border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+          aria-pressed="false"
+          aria-label="Aktifkan atau matikan efek suara"
+        >
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+          <span id="soundText" class="hidden xs:inline sm:inline">Suara Nyala</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== BILAH KONTROL PERMAINAN: MULAI, STOP, LANJUT, KEMBALI ==================== -->
+    <nav
+      aria-label="Kontrol Permainan"
+      class="portal-card rounded-3xl px-3.5 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5"
+    >
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <button
+          id="btnStart"
+          type="button"
+          disabled
+          class="btn-touch px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display text-sm sm:text-base font-bold shadow-sm shadow-emerald-200 flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+        >
+          <span aria-hidden="true">▶️</span>
+          <span id="btnStartLabel">MULAI</span>
+        </button>
+
+        <button
+          id="btnStop"
+          type="button"
+          disabled
+          class="btn-touch px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 font-display text-sm sm:text-base font-bold flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-300"
+        >
+          <span aria-hidden="true">⏸️</span>
+          <span>STOP</span>
+        </button>
+
+        <button
+          id="btnNext"
+          type="button"
+          disabled
+          class="btn-touch px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-sm sm:text-base font-bold shadow-sm shadow-sky-200 flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+        >
+          <span aria-hidden="true">⏭️</span>
+          <span id="btnNextLabel">LANJUT</span>
+        </button>
+
+        <button
+          id="btnBack"
+          type="button"
+          disabled
+          class="btn-touch px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border-2 border-slate-200 font-display text-sm sm:text-base font-bold flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-300"
+        >
+          <span aria-hidden="true">↩️</span>
+          <span id="btnBackLabel">KEMBALI</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 px-1">
+        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0" aria-hidden="true"></span>
+        <span id="statusText">Langkah 1: Pilih Kelas 1–6</span>
+      </div>
+    </nav>
+
+    <!-- ==================== AREA KONTEN UTAMA ==================== -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- OVERLAY SAAT DI-STOP -->
+      <div
+        id="pauseOverlay"
+        class="hidden portal-card rounded-[2rem] p-6 sm:p-10 text-center animate-panel space-y-6 border-2 border-amber-300"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pauseHeading"
+      >
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-amber-100 text-amber-800 flex items-center justify-center text-3xl" aria-hidden="true">
+          ⏸️
+        </div>
+        <div class="space-y-2 max-w-lg mx-auto">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold">
+            Permainan Dihentikan Sementara (STOP)
+          </span>
+          <h2 id="pauseHeading" class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+            Petualangan Sedang Dijeda
+          </h2>
+          <p class="text-sm sm:text-base font-medium text-slate-600">
+            Skor dan posisi soalmu sudah tersimpan aman. Tekan <strong>LANJUT</strong> untuk meneruskan, <strong>MULAI</strong> untuk mengulang set soal ini, atau <strong>KEMBALI</strong> untuk memilih kelas/mapel lain.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button
+            id="overlayContinueBtn"
+            type="button"
+            class="btn-touch px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-base sm:text-lg font-bold shadow-md shadow-sky-200 flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          >
+            <span>⏭️</span>
+            <span>LANJUT</span>
+          </button>
+
+          <button
+            id="overlayRestartBtn"
+            type="button"
+            class="btn-touch px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-display text-base sm:text-lg font-bold flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+          >
+            <span>🔄</span>
+            <span>MULAI ULANG</span>
+          </button>
+
+          <button
+            id="overlayBackBtn"
+            type="button"
+            class="btn-touch px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border-2 border-slate-200 font-display text-base sm:text-lg font-bold flex items-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-300"
+          >
+            <span>↩️</span>
+            <span>KEMBALI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== LAYAR 1: PEMILIHAN KELAS (1–6), MATA PELAJARAN & MODE ==================== -->
+      <section id="selectorScreen" class="portal-card rounded-[2rem] p-5 sm:p-8 animate-panel space-y-6">
+        <!-- Banner Sambutan -->
+        <div class="rounded-3xl bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white p-5 sm:p-7 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 shadow-md shadow-sky-200/70">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 text-white text-xs sm:text-sm font-extrabold">
+              <span>🌟</span> Ruang Belajar Interaktif • Kelas 1 sampai Kelas 6 SD
+            </span>
+            <h1 class="font-display text-2xl sm:text-4xl font-bold leading-tight">
+              Ayo Pilih Kelas &amp; Mata Pelajaran Favoritmu!
+            </h1>
+            <p class="text-sm sm:text-base text-sky-50 font-medium leading-relaxed">
+              Setiap kelas dan mata pelajaran memiliki bank soal terpisah sesuai tingkat belajar siswa SD. Pilih <strong>Kelas</strong>, lalu pilih <strong>Mata Pelajaran</strong>, atur mode <strong>1 atau 2 Pemain</strong>, lalu tekan <strong>MULAI</strong>.
+            </p>
+          </div>
+          <div class="rounded-3xl bg-white/15 backdrop-blur-sm border border-white/25 px-5 py-4 text-center shrink-0">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Pilihan Aktif</div>
+            <div id="bannerSelectionSummary" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">
+              Kelas 1 • Matematika
+            </div>
+            <div id="bannerMaxScoreHint" class="text-xs font-bold text-sky-100 mt-0.5">
+              Skor Maksimal: 100 Poin
+            </div>
+          </div>
+        </div>
+
+        <!-- LANGKAH 1: PILIH KELAS 1–6 -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900">
+              Langkah 1: Pilih Kelas (1–6)
+            </h2>
+            <span class="text-xs sm:text-sm font-bold text-slate-500">
+              Setiap kelas memuat materi sesuai jenjang SD
+            </span>
+          </div>
+
+          <div id="classGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <!-- Tombol Kelas 1 sampai Kelas 6 dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- LANGKAH 2: PILIH MATA PELAJARAN PADA KELAS TERPILIH -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="subjectStepHeading" class="font-display text-lg sm:text-xl font-bold text-slate-900">
+              Langkah 2: Pilih Mata Pelajaran untuk Kelas 1
+            </h2>
+            <span class="text-xs sm:text-sm font-bold text-slate-500">
+              Bank soal terpisah per kelas &amp; mata pelajaran
+            </span>
+          </div>
+
+          <div id="subjectGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            <!-- Kartu mata pelajaran pada kelas terpilih dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- LANGKAH 3: PILIH MODE PEMAIN & NAMA OPSIONAL -->
+        <div class="rounded-3xl bg-slate-50/95 border border-slate-200/90 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-slate-900">
+              Langkah 3: Mode Bermain &amp; Nama Siswa
+            </h3>
+            <span class="text-xs font-bold text-slate-500">
+              Bisa dimainkan 1 siswa atau 2 siswa bergiliran
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <button
+              id="modeSoloBtn"
+              type="button"
+              class="btn-touch text-left rounded-2xl p-4 border-2 border-sky-500 bg-sky-50 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+              aria-pressed="true"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-display text-lg font-bold text-sky-950">🧑‍🎓 Mode 1 Pemain (Tunggal)</span>
+                <span id="modeSoloBadge" class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">
+                  Aktif
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-sky-900/80 mt-1">
+                Berlatih mandiri dari soal pertama hingga terakhir dan kumpulkan skor maksimal.
+              </p>
+            </button>
+
+            <button
+              id="modeDuoBtn"
+              type="button"
+              class="btn-touch text-left rounded-2xl p-4 border-2 border-slate-200 bg-white hover:border-emerald-400 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+              aria-pressed="false"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-display text-lg font-bold text-slate-900">👥 Mode 2 Pemain (Bergiliran)</span>
+                <span id="modeDuoBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold">
+                  2 Siswa
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+                Dua siswa menjawab bergantian per nomor soal dengan papan skor masing-masing.
+              </p>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <div>
+              <label for="inputPlayer1" class="block text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1">
+                Nama Siswa 1 / Penjelajah (Opsional)
+              </label>
+              <input
+                id="inputPlayer1"
+                type="text"
+                maxlength="24"
+                placeholder="Contoh: Siswa 1"
+                class="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 focus:border-sky-500 focus:outline-none"
+              />
+            </div>
+
+            <div id="inputPlayer2Wrap" class="hidden">
+              <label for="inputPlayer2" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">
+                Nama Siswa 2 (Opsional)
+              </label>
+              <input
+                id="inputPlayer2"
+                type="text"
+                maxlength="24"
+                placeholder="Contoh: Siswa 2"
+                class="w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-800 focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Baris Aksi Mulai di Bagian Bawah -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-1">
+          <div id="selectedSetDetail" class="text-xs sm:text-sm font-bold text-slate-600">
+            Set terpilih: <strong class="text-slate-900">Kelas 1 • Matematika</strong> (10 Soal • Skor Maksimal 100 Poin)
+          </div>
+
+          <button
+            id="launchGameBtn"
+            type="button"
+            class="btn-touch px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-600 hover:from-emerald-600 hover:to-sky-700 text-white font-display text-lg sm:text-xl font-bold shadow-lg shadow-emerald-200/80 flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+          >
+            <span>▶️</span>
+            <span>MULAI PERMAINAN</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== LAYAR 2: ARENA PERMAINAN ==================== -->
+      <section id="gameScreen" class="hidden portal-card rounded-[2rem] p-4 sm:p-7 animate-panel space-y-5">
+        <!-- Label Kelas & Mata Pelajaran yang Sedang Dimainkan -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-200/80">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="activeClassChip" class="px-3.5 py-1.5 rounded-2xl bg-sky-100 text-sky-900 font-display text-sm sm:text-base font-bold">
+              Kelas 1
+            </span>
+            <span id="activeSubjectChip" class="px-3.5 py-1.5 rounded-2xl bg-emerald-100 text-emerald-900 font-display text-sm sm:text-base font-bold">
+              Matematika
+            </span>
+            <span id="activeModeChip" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold">
+              Mode 1 Pemain
+            </span>
+          </div>
+
+          <span id="activeTurnText" class="text-xs sm:text-sm font-extrabold text-sky-700">
+            Giliran: Siswa 1
+          </span>
+        </div>
+
+        <!-- Papan Skor Mode 1 Pemain -->
+        <div id="soloScoreboard" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3 sm:p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Skor Saat Ini</div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-sky-950 mt-0.5">
+              <span id="soloCurrentScore">0</span> <span class="text-sm font-bold text-sky-700">Poin</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-3 sm:p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Skor Maksimal</div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">
+              <span id="soloMaxScore">100</span> <span class="text-sm font-bold text-slate-600">Poin</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3 sm:p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Skor Soal Ini</div>
+            <div id="soloPerQuestionScore" class="font-display text-2xl sm:text-3xl font-bold text-emerald-700 mt-0.5">
+              0 / 10 Poin
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3 sm:p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Soal Benar</div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-amber-950 mt-0.5">
+              <span id="soloCorrectNum">0</span><span id="soloTotalDenom" class="text-base font-bold text-amber-700">/10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Papan Skor Mode 2 Pemain -->
+        <div id="duoScoreboard" class="hidden grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3.5">
+          <div id="duoBox1" class="rounded-2xl bg-sky-50 border-2 border-sky-400 p-3.5 sm:p-4 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span id="duoLabel1" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-sky-800">
+                Siswa 1
+              </span>
+              <span id="duoTurnTag1" class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">
+                Giliran
+              </span>
+            </div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-sky-950 mt-1">
+              <span id="duoScoreVal1">0</span> <span class="text-sm font-bold text-sky-700">/ <span class="duo-max-lbl">100</span> Poin</span>
+            </div>
+          </div>
+
+          <div id="duoBox2" class="rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 p-3.5 sm:p-4 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span id="duoLabel2" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-emerald-800">
+                Siswa 2
+              </span>
+              <span id="duoTurnTag2" class="hidden px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">
+                Giliran
+              </span>
+            </div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-emerald-950 mt-1">
+              <span id="duoScoreVal2">0</span> <span class="text-sm font-bold text-emerald-700">/ <span class="duo-max-lbl">100</span> Poin</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5 sm:p-4 flex flex-col justify-between">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">
+              Skor Soal Ini &amp; Maksimal
+            </div>
+            <div id="duoPerQuestionScore" class="font-display text-xl sm:text-2xl font-bold text-amber-950 mt-1">
+              0 / 10 Poin
+            </div>
+            <div class="text-xs font-bold text-amber-800/85">
+              Maksimal tiap siswa: <span class="duo-max-lbl">100</span> poin
+            </div>
+          </div>
+        </div>
+
+        <!-- Nomor Soal & Progress -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qNumBadge" class="px-3.5 py-1.5 rounded-2xl bg-slate-900 text-white font-display text-sm sm:text-base font-bold">
+                Soal 1 / 10
+              </span>
+              <span id="qTopicBadge" class="px-3 py-1 rounded-2xl bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm font-extrabold">
+                Topik
+              </span>
+              <span id="qPointBadge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                +10 Poin
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80" aria-hidden="true">
+            <div
+              id="qProgressBar"
+              class="h-full rounded-full bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 transition-all duration-300"
+              style="width: 10%;"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div class="rounded-3xl bg-gradient-to-b from-slate-50 to-white border-2 border-slate-200/80 p-5 sm:p-7 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-sky-600">
+            Pertanyaan
+          </p>
+          <h2 id="qPromptText" class="font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-slate-900 leading-snug">
+            Memuat soal...
+          </h2>
+        </div>
+
+        <!-- Pilihan Jawaban A, B, C, D -->
+        <div id="qChoicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+          <!-- Tombol pilihan dirender oleh JS -->
+        </div>
+
+        <!-- Panel Umpan Balik Edukatif -->
+        <div
+          id="qFeedbackBox"
+          role="region"
+          aria-live="polite"
+          class="rounded-3xl border-2 border-slate-200 bg-slate-50/90 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all"
+        >
+          <div class="flex items-start gap-3.5">
+            <span id="qFeedbackIcon" class="text-2xl sm:text-3xl shrink-0 mt-0.5" aria-hidden="true">💡</span>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="qFeedbackHeading" class="font-display text-base sm:text-lg font-bold text-slate-900">
+                  Pilih salah satu jawaban
+                </span>
+                <span id="qFeedbackPointsTag" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold">
+                  +0 Poin
+                </span>
+              </div>
+              <p id="qFeedbackBody" class="text-sm font-medium text-slate-600 leading-relaxed">
+                Setiap jawaban akan disertai penjelasan singkat agar kamu makin paham materi ini.
+              </p>
+            </div>
+          </div>
+
+          <button
+            id="qContinueBtn"
+            type="button"
+            disabled
+            class="btn-touch shrink-0 w-full sm:w-auto px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-sm sm:text-base font-bold shadow-sm flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          >
+            <span id="qContinueBtnLabel">LANJUT</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- Peta Nomor Soal -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Daftar Nomor Soal</span>
+            <span>Hijau: Benar • Merah: Kurang Tepat • Abu: Belum Dijawab</span>
+          </div>
+          <div id="qNumberStrip" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+            <!-- Tombol nomor dirender oleh JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== LAYAR 3: RINGKASAN AKHIR ==================== -->
+      <section id="summaryView" class="hidden portal-card rounded-[2rem] p-5 sm:p-8 animate-panel space-y-6">
+        <div class="text-center space-y-2 max-w-2xl mx-auto">
+          <div id="summaryBadgeEmoji" class="text-5xl sm:text-6xl animate-float select-none" aria-hidden="true">
+            🏆
+          </div>
+          <span id="summaryContextPill" class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-extrabold">
+            Ringkasan Hasil • Kelas 1 • Matematika
+          </span>
+          <h2 id="summaryTitleText" class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+            Hebat! Petualangan Selesai!
+          </h2>
+          <p id="summarySubtitleText" class="text-sm sm:text-base font-medium text-slate-600">
+            Berikut ringkasan skor perolehan, skor maksimal, persentase ketuntasan, serta perolehan skor per soal.
+          </p>
+        </div>
+
+        <!-- Ringkasan Mode 1 Pemain -->
+        <div id="summarySoloBlock" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto">
+          <div class="rounded-3xl bg-sky-50 border-2 border-sky-200 p-4 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700">Skor Akhir</div>
+            <div id="sumSoloScore" class="font-display text-3xl sm:text-4xl font-bold text-sky-950 mt-1">0</div>
+            <div class="text-xs font-bold text-sky-700 mt-0.5">Poin</div>
+          </div>
+
+          <div class="rounded-3xl bg-slate-50 border-2 border-slate-200 p-4 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Skor Maksimal</div>
+            <div id="sumSoloMax" class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">100</div>
+            <div id="sumSoloFormula" class="text-xs font-bold text-slate-600 mt-0.5">10 Soal × 10 Poin</div>
+          </div>
+
+          <div class="rounded-3xl bg-emerald-50 border-2 border-emerald-200 p-4 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Persentase Ketuntasan</div>
+            <div id="sumSoloPct" class="font-display text-3xl sm:text-4xl font-bold text-emerald-950 mt-1">0%</div>
+            <div id="sumSoloCorrectInfo" class="text-xs font-bold text-emerald-700 mt-0.5">0/10 Soal Benar</div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Mode 2 Pemain -->
+        <div id="summaryDuoBlock" class="hidden space-y-4 max-w-4xl mx-auto">
+          <div class="rounded-3xl bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-300 p-4 sm:p-5 text-center">
+            <div id="sumDuoWinnerTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+              🥇 Hasil 2 Pemain
+            </div>
+            <p id="sumDuoWinnerSub" class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">
+              Skor maksimal tiap siswa sesuai set soal aktif.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-3xl bg-sky-50 border-2 border-sky-200 p-5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="sumDuoRank1" class="px-3 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold">Peringkat</span>
+                <span id="sumDuoName1" class="font-display text-lg font-bold text-sky-950">Siswa 1</span>
+              </div>
+              <div class="font-display text-3xl font-bold text-sky-900">
+                <span id="sumDuoScore1">0</span> <span class="text-base font-bold text-sky-700">/ <span class="sum-duo-max-lbl">100</span> Poin</span>
+              </div>
+              <p id="sumDuoDetail1" class="text-xs sm:text-sm font-semibold text-sky-800">0/0 giliran benar</p>
+            </div>
+
+            <div class="rounded-3xl bg-emerald-50 border-2 border-emerald-200 p-5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="sumDuoRank2" class="px-3 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Peringkat</span>
+                <span id="sumDuoName2" class="font-display text-lg font-bold text-emerald-950">Siswa 2</span>
+              </div>
+              <div class="font-display text-3xl font-bold text-emerald-900">
+                <span id="sumDuoScore2">0</span> <span class="text-base font-bold text-emerald-700">/ <span class="sum-duo-max-lbl">100</span> Poin</span>
+              </div>
+              <p id="sumDuoDetail2" class="text-xs sm:text-sm font-semibold text-emerald-800">0/0 giliran benar</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rincian Skor Tiap Soal -->
+        <div class="space-y-3">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900">
+            Rincian Perolehan Skor Per Soal
+          </h3>
+          <div id="summaryItemList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Kartu rincian per soal dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- Tombol Main Lagi & Ganti Kelas/Mapel -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+          <button
+            id="sumReplayBtn"
+            type="button"
+            class="btn-touch w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display text-lg font-bold shadow-md shadow-emerald-200 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+          >
+            <span>🔄</span>
+            <span>MAIN LAGI</span>
+          </button>
+
+          <button
+            id="sumChangeClassMapelBtn"
+            type="button"
+            class="btn-touch w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 border-2 border-sky-200 font-display text-lg font-bold flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300"
+          >
+            <span>🏫</span>
+            <span>PILIH KELAS / MATA PELAJARAN LAIN</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs sm:text-sm font-semibold text-slate-500 py-1">
+      Portal Petualang SD (Kelas 1–6) • Mandiri, aman untuk anak, tanpa iklan maupun tautan luar
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Portal Petualang SD (Kelas 1–6)
+     * Struktur pemisahan bank soal:
+     *   QUESTION_BANK[kelasId][mapelId] -> array soal mandiri per kelas & mata pelajaran.
+     * Mencakup:
+     *   - Kelas 1 sampai Kelas 6
+     *   - Mata pelajaran: IPAS, Matematika, Bahasa Indonesia, Pendidikan Pancasila,
+     *     Seni Budaya, PJOK, dan Muatan Lokal
+     *   - Termasuk set 15 soal IPAS Kelas 6 berjenjang C1–C5.
+     */
+    (function () {
+      'use strict';
+
+      const POINTS_PER_QUESTION = 10;
+
+      // ==================== METADATA KELAS (1–6) ====================
+      const CLASSES = [
+        { id: 1, label: 'Kelas 1', ageHint: 'Dasar & Ceria', color: 'sky' },
+        { id: 2, label: 'Kelas 2', ageHint: 'Langkah Seru', color: 'emerald' },
+        { id: 3, label: 'Kelas 3', ageHint: 'Penjelajah Muda', color: 'amber' },
+        { id: 4, label: 'Kelas 4', ageHint: 'Pengamat Cilik', color: 'teal' },
+        { id: 5, label: 'Kelas 5', ageHint: 'Peneliti Cerdas', color: 'indigo' },
+        { id: 6, label: 'Kelas 6', ageHint: 'Siap Juara SD', color: 'rose' }
+      ];
+
+      // ==================== METADATA MATA PELAJARAN ====================
+      const SUBJECTS = [
+        { id: 'ipas', name: 'IPAS', fullName: 'IPAS / Sains & Lingkungan', icon: '🔬' },
+        { id: 'matematika', name: 'Matematika', fullName: 'Matematika', icon: '🧮' },
+        { id: 'bahasa_indonesia', name: 'Bahasa Indonesia', fullName: 'Bahasa Indonesia', icon: '📖' },
+        { id: 'pancasila', name: 'Pendidikan Pancasila', fullName: 'Pendidikan Pancasila', icon: '🇮🇩' },
+        { id: 'seni_budaya', name: 'Seni Budaya', fullName: 'Seni Budaya', icon: '🎨' },
+        { id: 'pjok', name: 'PJOK', fullName: 'PJOK', icon: '⚽' },
+        { id: 'muatan_lokal', name: 'Muatan Lokal', fullName: 'Muatan Lokal / Budaya Daerah', icon: '🏮' }
+      ];
+
+      // ==================== SET 15 SOAL IPAS KELAS 6 (C1–C5) ====================
+      const IPAS_CLASS_6_QUESTIONS = [
+        {
+          topic: 'Level C1 - Mengingat',
+          q: 'Apa nama proses perubahan wujud zat cair menjadi gas yang terjadi pada permukaan air saat terkena panas matahari?',
+          options: { A: 'Mengembun', B: 'Menguap', C: 'Membeku', D: 'Menyublim' },
+          correct: 'B',
+          explain: 'Tepat! Panas matahari membuat partikel air di permukaan bergerak lebih cepat hingga berubah menjadi uap air (menguap).'
+        },
+        {
+          topic: 'Level C1 - Mengingat',
+          q: 'Organ tubuh manusia yang berfungsi memompa darah ke seluruh tubuh adalah...',
+          options: { A: 'Paru-paru', B: 'Lambung', C: 'Jantung', D: 'Hati' },
+          correct: 'C',
+          explain: 'Benar! Jantung memompa darah kaya oksigen ke seluruh tubuh dan mengalirkan darah kembali untuk dibersihkan.'
+        },
+        {
+          topic: 'Level C2 - Memahami',
+          q: 'Mengapa tumbuhan hijau disebut sebagai produsen dalam suatu ekosistem?',
+          options: {
+            A: 'Karena memakan hewan kecil di sekitarnya',
+            B: 'Karena menguraikan sisa makhluk hidup yang mati',
+            C: 'Karena menghasilkan makanan sendiri melalui fotosintesis',
+            D: 'Karena membantu hewan berpindah tempat'
+          },
+          correct: 'C',
+          explain: 'Bagus! Tumbuhan hijau mengolah cahaya matahari, air, dan karbon dioksida menjadi makanan bagi dirinya dan makhluk hidup lain.'
+        },
+        {
+          topic: 'Level C2 - Memahami',
+          q: 'Sebuah kipas angin dihubungkan ke stopkontak dan berputar mengembuskan udara. Perubahan energi yang terjadi pada peristiwa tersebut adalah...',
+          options: {
+            A: 'Energi gerak menjadi energi listrik',
+            B: 'Energi listrik menjadi energi gerak',
+            C: 'Energi panas menjadi energi bunyi',
+            D: 'Energi cahaya menjadi energi listrik'
+          },
+          correct: 'B',
+          explain: 'Tepat sekali! Arus listrik menggerakkan motor di dalam kipas sehingga menghasilkan gerakan baling-baling.'
+        },
+        {
+          topic: 'Level C2 - Memahami',
+          q: 'Salah satu ciri utama yang membedakan rotasi Bumi dengan revolusi Bumi adalah...',
+          options: {
+            A: 'Rotasi menyebabkan pergantian musim, sedangkan revolusi menyebabkan siang dan malam',
+            B: 'Rotasi adalah peredaran Bumi mengelilingi Matahari, sedangkan revolusi adalah perputaran pada porosnya',
+            C: 'Rotasi adalah perputaran Bumi pada porosnya yang memicu siang-malam, sedangkan revolusi adalah gerak mengelilingi Matahari',
+            D: 'Rotasi terjadi selama 365 hari, sedangkan revolusi terjadi selama 24 jam'
+          },
+          correct: 'C',
+          explain: 'Benar! Rotasi berlangsung sekitar 24 jam pada porosnya, sedangkan revolusi berlangsung sekitar satu tahun mengelilingi Matahari.'
+        },
+        {
+          topic: 'Level C3 - Menerapkan',
+          q: 'Di sebuah kebun terdapat padi, belalang, katak, dan ular. Jika petani menyemprotkan pestisida berlebihan sehingga populasi belalang turun drastis, dampak langsung yang paling mungkin terjadi dalam jangka pendek adalah...',
+          options: {
+            A: 'Populasi katak cenderung menurun karena sumber makanannya berkurang',
+            B: 'Tanaman padi akan mati karena tidak ada lagi hewan pemakan daun',
+            C: 'Populasi ular langsung meningkat pesat karena tidak ada belalang',
+            D: 'Tanah kebun menjadi subur karena belalang menghilang'
+          },
+          correct: 'A',
+          explain: 'Tepat! Katak bergantung pada belalang sebagai salah satu mangsa utamanya; berkurangnya belalang membuat katak kesulitan mendapat makanan.'
+        },
+        {
+          topic: 'Level C3 - Menerapkan',
+          q: 'Rina ingin menyalakan lampu senter saat mati lampu di rumah. Agar lampu menyala terang dan awet, tindakan yang paling tepat dilakukan Rina adalah...',
+          options: {
+            A: 'Memasang baterai dengan kutub positif menghadap ke arah yang sama semua',
+            B: 'Memasang baterai sesuai arah kutub positif (+) dan negatif (-) pada wadah senter',
+            C: 'Mencampur baterai lama yang hampir habis dengan baterai baru',
+            D: 'Menjemur baterai di bawah terik matahari sebelum dipasang'
+          },
+          correct: 'B',
+          explain: 'Benar! Arus listrik searah mengalir jika kutub positif dan negatif terpasang sesuai jalur rangkaian pada senter.'
+        },
+        {
+          topic: 'Level C4 - Menganalisis',
+          q: 'Dua gelas kaca identik diisi air dengan volume sama. Gelas A ditutup rapat, sedangkan gelas B dibiarkan terbuka di meja dekat jendela selama dua hari. Setelah dua hari, volume air di gelas B berkurang lebih banyak daripada gelas A. Faktor utama yang membedakan hasil keduanya adalah...',
+          options: {
+            A: 'Massa jenis kaca pada gelas B lebih ringan',
+            B: 'Uap air di gelas B dapat keluar ke udara bebas, sedangkan di gelas A tertahan di dalam wadah',
+            C: 'Suhu di dalam gelas A selalu lebih panas daripada udara luar',
+            D: 'Air di gelas A membeku pada malam hari lalu mencair lagi'
+          },
+          correct: 'B',
+          explain: 'Analisis yang mantap! Wadah terbuka memudahkan uap air berpindah ke udara sekitar sehingga volume air tampak menyusut lebih cepat.'
+        },
+        {
+          topic: 'Level C4 - Menganalisis',
+          q: 'Perhatikan dua kondisi berikut: 1. Hutan di bagian hulu bukit ditebangi habis untuk membuka lahan baru. 2. Curah hujan tinggi turun terus-menerus selama tiga hari. Hubungan sebab-akibat yang paling logis dari kedua kondisi tersebut adalah...',
+          options: {
+            A: 'Air hujan akan terserap sempurna oleh tanah berpasir sehingga tidak terjadi genangan',
+            B: 'Berkurangnya akar pohon memperlemah ikatan tanah sehingga risiko banjir dan longsor meningkat',
+            C: 'Suhu udara di hilir menjadi sangat dingin karena tidak ada sinar matahari',
+            D: 'Aliran sungai akan berhenti mengalir menuju laut'
+          },
+          correct: 'B',
+          explain: 'Tepat! Akar pepohonan membantu menahan tanah dan menyerap sebagian air hujan; hilangnya tutupan hutan memperbesar potensi banjir dan tanah longsor.'
+        },
+        {
+          topic: 'Level C4 - Menganalisis',
+          q: 'Seorang siswa menguji tiga jenis bahan—sendok logam, penggaris kayu, dan sedotan plastik—dengan mencelupkan salah satu ujungnya ke air hangat. Setelah satu menit, hanya sendok logam yang terasa hangat di ujung yang tidak tercelup. Kesimpulan paling tepat dari percobaan tersebut adalah...',
+          options: {
+            A: 'Logam merupakan konduktor panas yang lebih baik dibandingkan kayu dan plastik',
+            B: 'Kayu dan plastik menyerap kalor lebih cepat daripada logam',
+            C: 'Air hangat hanya mengalirkan panas ke benda berwarna perak',
+            D: 'Semua benda padat menghantarkan panas dengan kecepatan yang sama'
+          },
+          correct: 'A',
+          explain: 'Benar! Logam menghantarkan kalor secara konduksi lebih cepat, sedangkan kayu dan plastik termasuk isolator yang menghambat perpindahan panas.'
+        },
+        {
+          topic: 'Level C5 - Mengevaluasi',
+          q: 'Sebuah desa pesisir mengalami abrasi pantai karena gelombang laut terus mengikis garis pantai. Dua warga mengusulkan rencana berbeda: Warga 1: Menanam bakau di sepanjang garis pantai yang masih memungkinkan. Warga 2: Mengambil pasir pantai secara rutin untuk menimbun jalan desa. Evaluasi manakah yang paling tepat terhadap kedua usulan tersebut?',
+          options: {
+            A: 'Usulan Warga 2 lebih baik karena jalan desa cepat rata tanpa perlu menunggu tanaman tumbuh',
+            B: 'Usulan Warga 1 lebih tepat untuk jangka panjang karena akar bakau meredam gelombang dan menahan sedimen, sedangkan mengambil pasir pantai justru memperparah abrasi',
+            C: 'Kedua usulan sama-sama merusak lingkungan pesisir sehingga harus ditolak',
+            D: 'Usulan Warga 2 paling aman karena pasir pantai tidak memengaruhi gelombang laut'
+          },
+          correct: 'B',
+          explain: 'Evaluasi yang tajam! Hutan bakau melindungi garis pantai secara alami, sementara pengerukan pasir pantai menghilangkan pelindung alami dan mempercepat abrasi.'
+        },
+        {
+          topic: 'Level C5 - Mengevaluasi',
+          q: 'Di sebuah sekolah, lampu kelas dan kipas angin sering tetap menyala padahal ruangan kosong saat jam istirahat. Kepala sekolah dan siswa berdiskusi mencari solusi hemat energi. Manakah kebijakan yang paling efektif dan realistis diterapkan setiap hari?',
+          options: {
+            A: 'Mencabut seluruh kabel listrik dari gardu utama setiap jam istirahat',
+            B: 'Menunjuk petugas piket harian untuk mematikan lampu dan kipas saat keluar kelas serta memanfaatkan cahaya dan ventilasi alami saat cuaca mendukung',
+            C: 'Mengganti semua lampu dengan lampu sorot berdaya sangat besar agar ruangan makin terang',
+            D: 'Melarang penggunaan listrik di sekolah sama sekali sepanjang tahun ajaran'
+          },
+          correct: 'B',
+          explain: 'Tepat! Kebiasaan sederhana yang terukur dan melibatkan peran siswa jauh lebih realistis serta berdampak langsung pada penghematan energi harian.'
+        },
+        {
+          topic: 'Level C5 - Mengevaluasi',
+          q: 'Dua kelompok siswa membuat model penyaringan air keruh dari selokan. Kelompok A menggunakan susunan kerikil kasar, pasir, dan arang aktif, sedangkan Kelompok B hanya menggunakan satu lapis kain tipis. Air hasil saringan Kelompok A tampak jauh lebih jernih dan tidak berbau. Mengapa rancangan Kelompok A dinilai lebih unggul?',
+          options: {
+            A: 'Karena setiap lapisan menyaring kotoran dengan ukuran dan fungsi berbeda, termasuk arang aktif yang membantu menyerap bau dan zat terlarut halus',
+            B: 'Karena air selokan otomatis berubah menjadi air minum steril hanya dengan melewati kerikil',
+            C: 'Karena kain tipis justru menambah lumpur ke dalam air saringan',
+            D: 'Karena Kelompok A menggunakan air yang lebih sedikit sejak awal'
+          },
+          correct: 'A',
+          explain: 'Benar! Penyaringan bertingkat bekerja lebih efektif karena menahan partikel besar hingga halus secara bertahap (meski air hasil saringan tetap perlu dimasak/diolah lanjutan sebelum diminum).'
+        },
+        {
+          topic: 'Level C5 - Mengevaluasi',
+          q: 'Sebuah pabrik kecil membuang limbah cair sisa pencucian langsung ke aliran sungai di dekat permukiman. Warga menemukan ikan-ikan kecil mati dan air sungai berubah keruh. Jika Anda diminta menilai dampak tindakan pabrik tersebut, penilaian paling tepat adalah...',
+          options: {
+            A: 'Tindakan tersebut layak diteruskan karena menghemat biaya pengolahan limbah bagi pabrik',
+            B: 'Tindakan tersebut merugikan ekosistem perairan dan kesehatan warga sehingga pabrik wajib mengolah limbah sebelum dialirkan ke sungai',
+            C: 'Limbah cair akan hilang sendiri dalam lima menit tanpa memengaruhi ikan atau warga',
+            D: 'Warga sebaiknya memindahkan rumah ke tengah sungai agar airnya tetap bersih'
+          },
+          correct: 'B',
+          explain: 'Tepat! Pencemaran air merusak habitat organisme air dan mengancam kesehatan masyarakat, sehingga pengolahan limbah sebelum pembuangan menjadi kewajiban penting.'
+        },
+        {
+          topic: 'Level C5 - Mengevaluasi',
+          q: 'Suatu daerah ingin membangun pembangkit listrik skala kecil untuk warga. Dua pilihan yang dipertimbangkan adalah memanfaatkan aliran irigasi deras di dekat kebun (PLTMH mikro) atau menyalakan generator diesel berbahan bakar solar sepanjang hari. Dari sisi keberlanjutan lingkungan dan biaya operasional jangka panjang, manakah keputusan yang paling layak dipilih?',
+          options: {
+            A: 'Generator diesel sepanjang hari karena bahan bakar solar selalu gratis dan tidak pernah habis',
+            B: 'Memanfaatkan aliran irigasi (mikrohidro) yang terjaga kelestariannya karena memanfaatkan energi terbarukan dan menekan ketergantungan pada bahan bakar fosil serta polusi udara',
+            C: 'Generator diesel karena asapnya membantu menyuburkan tanaman di sekitar kebun',
+            D: 'Tidak membangun pembangkit sama sekali karena listrik tidak dibutuhkan dalam kehidupan sehari-hari'
+          },
+          correct: 'B',
+          explain: 'Sangat tepat! Pemanfaatan energi air yang berkelanjutan lebih ramah lingkungan dan hemat biaya operasional jangka panjang dibandingkan bahan bakar fosil yang terus menerus dibeli.'
+        }
+      ];
+
+      // ==================== GENERATOR BANK SOAL TERPISAH PER KELAS (1–6) & MAPEL ====================
+      // Setiap kombinasi [kelas][mapel] memiliki bank soal sendiri yang relevan dengan tingkat kelasnya.
+      function buildQuestionBank() {
+        const bank = {};
+
+        // ---------- KELAS 1 ----------
+        bank[1] = {
+          ipas: [
+            { topic: 'Anggota Tubuh', q: 'Bagian tubuh yang kita gunakan untuk melihat benda di sekitar adalah...', options: { A: 'Mata', B: 'Telinga', C: 'Hidung', D: 'Kaki' }, correct: 'A', explain: 'Benar! Mata adalah indra penglihatan untuk melihat warna dan bentuk benda.' },
+            { topic: 'Kebutuhan Dasar', q: 'Air bersih sangat penting bagi tubuh kita karena...', options: { A: 'Membuat sepatu baru', B: 'Membantu menjaga tubuh tetap segar dan tidak haus', C: 'Mengganti buku pelajaran', D: 'Membuat mainan menyala' }, correct: 'B', explain: 'Tepat! Minum air bersih membantu tubuh tetap sehat dan tidak kekurangan cairan.' },
+            { topic: 'Hewan & Tumbuhan', q: 'Hewan yang biasa dipelihara di rumah dan mengeong adalah...', options: { A: 'Ikan', B: 'Kucing', C: 'Burung hantu', D: 'Buaya' }, correct: 'B', explain: 'Benar! Kucing bersuara meong dan sering dipelihara dengan penuh kasih sayang.' },
+            { topic: 'Cuaca', q: 'Saat hujan turun di luar rumah, perlengkapan yang membantu kita tetap kering adalah...', options: { A: 'Payung atau jas hujan', B: 'Kacamata hitam', C: 'Kipas tangan', D: 'Topi pantai' }, correct: 'A', explain: 'Tepat! Payung dan jas hujan melindungi tubuh dari air hujan.' },
+            { topic: 'Kebersihan', q: 'Kapan sebaiknya kita mencuci tangan dengan sabun dan air mengalir?', options: { A: 'Setelah bermain dan sebelum makan', B: 'Saat sedang tidur nyenyak', C: 'Ketika buku jatuh', D: 'Saat menatap papan tulis' }, correct: 'A', explain: 'Bagus! Mencuci tangan sebelum makan dan setelah bermain menjaga kita dari kuman.' },
+            { topic: 'Benda di Sekitar', q: 'Batu terasa keras saat disentuh, sedangkan kapas terasa...', options: { A: 'Tajam', B: 'Lembut dan empuk', C: 'Panas membara', D: 'Sangat berat seperti besi' }, correct: 'B', explain: 'Benar! Kapas bertekstur lembut dan ringan.' },
+            { topic: 'Siang & Malam', q: 'Benda langit yang bersinar terang pada siang hari adalah...', options: { A: 'Matahari', B: 'Lampu tidur', C: 'Senter', D: 'Lilin' }, correct: 'A', explain: 'Tepat! Matahari menerangi Bumi pada siang hari.' },
+            { topic: 'Merawat Tanaman', q: 'Agar tanaman pot tumbuh subur di halaman, kita perlu...', options: { A: 'Menyiramnya secara teratur dan meletakkannya di tempat cukup cahaya', B: 'Menginjak batangnya', C: 'Menutupnya dengan ember selamanya', D: 'Membuang akarnya' }, correct: 'A', explain: 'Benar! Tanaman membutuhkan air dan cahaya agar tumbuh sehat.' }
+          ],
+          matematika: [
+            { topic: 'Penjumlahan Dasar', q: 'Berapakah hasil dari 3 + 2?', options: { A: '4', B: '5', C: '6', D: '7' }, correct: 'B', explain: 'Tepat! 3 ditambah 2 sama dengan 5.' },
+            { topic: 'Pengurangan Dasar', q: 'Ada 7 apel, lalu dimakan 2 apel. Sisa apel adalah...', options: { A: '4', B: '5', C: '6', D: '3' }, correct: 'B', explain: 'Benar! 7 dikurangi 2 sisanya 5 apel.' },
+            { topic: 'Mengenal Bilangan', q: 'Bilangan yang berada tepat setelah angka 8 adalah...', options: { A: '7', B: '9', C: '10', D: '6' }, correct: 'B', explain: 'Tepat! Urutannya adalah 7, 8, 9, 10.' },
+            { topic: 'Penjumlahan Sampai 10', q: '4 + 4 = ...', options: { A: '6', B: '7', C: '8', D: '9' }, correct: 'C', explain: 'Benar! 4 + 4 = 8.' },
+            { topic: 'Pengurangan Sederhana', q: '6 - 3 = ...', options: { A: '2', B: '3', C: '4', D: '5' }, correct: 'B', explain: 'Tepat! 6 dikurangi 3 sama dengan 3.' },
+            { topic: 'Bentuk Bangun', q: 'Bentuk roda sepeda menyerupai bangun...', options: { A: 'Lingkaran', B: 'Segitiga', C: 'Persegi panjang', D: 'Bintang' }, correct: 'A', explain: 'Benar! Roda berbentuk lingkaran sehingga mudah menggelinding.' },
+            { topic: 'Membandingkan Angka', q: 'Manakah bilangan yang lebih besar antara 9 dan 5?', options: { A: '9', B: '5', C: 'Sama besar', D: 'Tidak ada' }, correct: 'A', explain: 'Tepat! 9 lebih banyak daripada 5.' },
+            { topic: 'Penjumlahan Cerita', q: 'Dina punya 2 pensil dan diberi ibu 5 pensil lagi. Jumlah pensil Dina sekarang adalah...', options: { A: '6', B: '7', C: '8', D: '5' }, correct: 'B', explain: 'Benar! 2 + 5 = 7 pensil.' }
+          ],
+          bahasa_indonesia: [
+            { topic: 'Mengenal Huruf Vokal', q: 'Huruf vokal pada kata "BUKU" adalah...', options: { A: 'U dan U', B: 'B dan K', C: 'B dan U', D: 'K dan U' }, correct: 'A', explain: 'Tepat! Huruf vokal adalah a, i, u, e, o; pada BUKU terdapat huruf U.' },
+            { topic: 'Suku Kata', q: 'Kata "BO-LA" terdiri dari berapa suku kata?', options: { A: '1', B: '2', C: '3', D: '4' }, correct: 'B', explain: 'Benar! BO - LA terdiri dari 2 suku kata.' },
+            { topic: 'Kalimat Sapaan', q: 'Saat bertemu guru di pagi hari, sapaan yang ramah adalah...', options: { A: 'Selamat pagi, Bu/Pak Guru', B: 'Pergi sana!', C: 'Diam saja', D: 'Mana jajan?' }, correct: 'A', explain: 'Tepat! Mengucapkan salam dan sapaan sopan menunjukkan sikap santun.' },
+            { topic: 'Membaca Gambar', q: 'Jika ada gambar anak menyapu lantai, kegiatan tersebut menunjukkan...', options: { A: 'Membersihkan rumah', B: 'Bermain layangan', C: 'Tidur siang', D: 'Berlari di lapangan' }, correct: 'A', explain: 'Benar! Menyapu membantu lantai bebas dari debu dan kotoran.' },
+            { topic: 'Kata Ajaib', q: 'Kata yang diucapkan saat menerima bantuan orang lain adalah...', options: { A: 'Terima kasih', B: 'Maaf', C: 'Permisi', D: 'Awas' }, correct: 'A', explain: 'Tepat! Mengucapkan terima kasih sebagai tanda menghargai kebaikan.' },
+            { topic: 'Huruf Awal', q: 'Hewan "AYAM" diawali dengan huruf...', options: { A: 'A', B: 'M', C: 'Y', D: 'I' }, correct: 'A', explain: 'Benar! Kata AYAM dimulai dari huruf A.' },
+            { topic: 'Permintaan Maaf', q: 'Jika tidak sengaja menyenggol teman, sebaiknya kita berkata...', options: { A: 'Maaf ya, teman', B: 'Kamu yang salah', C: 'Biar saja', D: 'Jangan marah terus' }, correct: 'A', explain: 'Tepat! Meminta maaf dengan tulus menjaga pertemanan tetap rukun.' },
+            { topic: 'Menyusun Kata', q: 'Susunan yang benar dari kata "saya - membaca - buku" adalah...', options: { A: 'Saya membaca buku', B: 'Buku membaca saya', C: 'Membaca buku saya', D: 'Saya buku membaca' }, correct: 'A', explain: 'Benar! Kalimat yang runtut adalah "Saya membaca buku".' }
+          ],
+          pancasila: [
+            { topic: 'Simbol Pancasila', q: 'Sila pertama Pancasila dilambangkan dengan...', options: { A: 'Bintang', B: 'Pohon beringin', C: 'Padi dan kapas', D: 'Kepala banteng' }, correct: 'A', explain: 'Tepat! Sila Ketuhanan Yang Maha Esa dilambangkan bintang emas.' },
+            { topic: 'Aturan di Rumah', q: 'Sebelum berangkat ke sekolah, sikap yang baik adalah...', options: { A: 'Berpamitan kepada orang tua', B: 'Pergi tanpa memberi kabar', C: 'Meninggalkan mainan berantakan', D: 'Membanting pintu' }, correct: 'A', explain: 'Benar! Berpamitan adalah aturan baik di rumah.' },
+            { topic: 'Hidup Rukun', q: 'Saat bermain bersama teman, sikap yang harus dijaga adalah...', options: { A: 'Saling berbagi dan tidak bertengkar', B: 'Merebut mainan', C: 'Mengejek teman', D: 'Bermain curang' }, correct: 'A', explain: 'Tepat! Rukun membuat bermain menjadi menyenangkan.' },
+            { topic: 'Aturan Kelas', q: 'Saat guru sedang menjelaskan di depan kelas, sikap kita adalah...', options: { A: 'Mendengarkan dengan tertib', B: 'Berteriak sendiri', C: 'Tidur di meja', D: 'Melempar kertas' }, correct: 'A', explain: 'Benar! Mendengarkan membuat kita mudah memahami pelajaran.' },
+            { topic: 'Lambang Negara', q: 'Lambang negara Indonesia adalah...', options: { A: 'Burung Garuda', B: 'Burung Merpati', C: 'Burung Elang laut', D: 'Burung Cenderawasih' }, correct: 'A', explain: 'Tepat! Garuda Pancasila adalah lambang negara Indonesia.' },
+            { topic: 'Padi dan Kapas', q: 'Padi dan kapas melambangkan kebutuhan pokok rakyat berupa pangan dan...', options: { A: 'Sandang (pakaian)', B: 'Kendaraan', C: 'Telepon', D: 'Sepeda' }, correct: 'A', explain: 'Benar! Padi melambangkan pangan dan kapas melambangkan sandang.' },
+            { topic: 'Merapikan Barang', q: 'Setelah selesai mewarnai, sebaiknya krayon...', options: { A: 'Dirapikan kembali ke kotaknya', B: 'Dibiarkan berserakan di lantai', C: 'Dipatahkan', D: 'Disembunyikan' }, correct: 'A', explain: 'Tepat! Merapikan perlengkapan melatih tanggung jawab.' },
+            { topic: 'Menghormati Teman', q: 'Jika teman memiliki kue dan membaginya, kita menyambutnya dengan...', options: { A: 'Senang dan berterima kasih', B: 'Mencibir', C: 'Merebut paksa', D: 'Menolak dengan kasar' }, correct: 'A', explain: 'Benar! Bersikap ramah dan berterima kasih membuat suasana hangat.' }
+          ],
+          seni_budaya: [
+            { topic: 'Warna Primer', q: 'Berikut ini yang termasuk warna dasar (primer) adalah...', options: { A: 'Merah, kuning, biru', B: 'Ungu, hijau, jingga', C: 'Cokelat, abu-abu, merah muda', D: 'Hitam, putih, emas' }, correct: 'A', explain: 'Tepat! Merah, kuning, dan biru adalah warna dasar.' },
+            { topic: 'Garis & Bentuk', q: 'Garis yang berbelok-belok seperti ombak laut disebut garis...', options: { A: 'Bergelombang', B: 'Lurus tegak', C: 'Titik-titik', D: 'Kotak' }, correct: 'A', explain: 'Benar! Garis bergelombang memberi kesan luwes seperti aliran air.' },
+            { topic: 'Bunyi & Musik', q: 'Menepuk tangan berirama bersama teman termasuk kegiatan...', options: { A: 'Bermain irama/musik sederhana', B: 'Menimbang berat badan', C: 'Mengukur panjang meja', D: 'Menanam padi' }, correct: 'A', explain: 'Tepat! Tepukan berirama melatih kepekaan ketukan dan tempo.' },
+            { topic: 'Karya Kerajinan', q: 'Daun kering yang jatuh di halaman dapat dimanfaatkan untuk...', options: { A: 'Kolase atau hiasan gambar', B: 'Mengisi bensin', C: 'Membuat paku besi', D: 'Mengganti kaca jendela' }, correct: 'A', explain: 'Benar! Daun kering bisa ditempel menjadi karya seni kolase yang indah.' },
+            { topic: 'Gerak Tari', q: 'Gerakan menirukan kupu-kupu terbang biasanya menggerakkan...', options: { A: 'Kedua tangan perlahan seperti sayap', B: 'Hanya kedipan mata', C: 'Telinga saja', D: 'Kuku jari' }, correct: 'A', explain: 'Tepat! Gerakan tangan yang lembut menggambarkan sayap kupu-kupu.' },
+            { topic: 'Campuran Warna', q: 'Warna kuning dicampur biru dapat menghasilkan warna...', options: { A: 'Hijau', B: 'Ungu', C: 'Merah muda', D: 'Hitam' }, correct: 'A', explain: 'Benar! Kuning dan biru menghasilkan warna hijau.' }
+          ],
+          pjok: [
+            { topic: 'Pemanasan', q: 'Sebelum berolahraga di lapangan, sebaiknya kita melakukan...', options: { A: 'Pemanasan', B: 'Tidur siang', C: 'Makan kenyang sekali', D: 'Membaca komik' }, correct: 'A', explain: 'Tepat! Pemanasan menyiapkan otot tubuh agar tidak mudah cedera.' },
+            { topic: 'Gerak Dasar', q: 'Berjalan, berlari, dan melompat termasuk gerak...', options: { A: 'Lokomotor (berpindah tempat)', B: 'Menulis huruf', C: 'Menghitung uang', D: 'Mewarnai gambar' }, correct: 'A', explain: 'Benar! Gerak lokomotor adalah gerak berpindah dari satu tempat ke tempat lain.' },
+            { topic: 'Keamanan Bermain', q: 'Saat berlari bersama teman, kita perlu memperhatikan sekitar agar...', options: { A: 'Tidak bertabrakan', B: 'Menabrak tiang', C: 'Menutup mata', D: 'Berlari mundur di jalan ramai' }, correct: 'A', explain: 'Tepat! Menjaga jarak dan melihat arah lari menjaga keselamatan bersama.' },
+            { topic: 'Kebugaran', q: 'Olahraga di pagi hari membuat tubuh terasa...', options: { A: 'Bugar dan sehat', B: 'Lemas sepanjang hari', C: 'Sakit gigi', D: 'Pusing terus' }, correct: 'A', explain: 'Benar! Bergerak aktif menyehatkan jantung dan otot tubuh.' },
+            { topic: 'Melempar & Menangkap', q: 'Saat menangkap bola kecil, pandangan mata sebaiknya tertuju pada...', options: { A: 'Arah datangnya bola', B: 'Awan di langit', C: 'Sepatu sendiri', D: 'Pohon jauh' }, correct: 'A', explain: 'Tepat! Memperhatikan arah bola membantu menangkapnya dengan tepat.' },
+            { topic: 'Pendinginan', q: 'Setelah selesai berolahraga, kita melakukan gerakan...', options: { A: 'Pendinginan', B: 'Melompat tinggi terus-menerus', C: 'Berlari kencang tanpa henti', D: 'Mengangkat batu besar' }, correct: 'A', explain: 'Benar! Pendinginan membantu menenangkan napas dan detak jantung secara bertahap.' }
+          ],
+          muatan_lokal: [
+            { topic: 'Bahasa & Salam Daerah', q: 'Menyapa tetangga atau orang yang lebih tua di daerah kita sebaiknya dengan...', options: { A: 'Bahasa yang sopan dan ramah', B: 'Nada membentak', C: 'Membuang muka', D: 'Berteriak dari jauh' }, correct: 'A', explain: 'Tepat! Salam yang santun mencerminkan budaya daerah yang ramah.' },
+            { topic: 'Permainan Tradisional', q: 'Bermain engklek atau lompat tali bersama teman melatih...', options: { A: 'Keseimbangan dan kebersamaan', B: 'Sikap egois', C: 'Kemalasan', D: 'Kecurangan' }, correct: 'A', explain: 'Benar! Permainan tradisional seru dan melatih kerja sama.' },
+            { topic: 'Makanan Khas', q: 'Makanan tradisional daerah sering diolah dari bahan lokal seperti...', options: { A: 'Beras, jagung, singkong, atau ikan', B: 'Plastik kemasan', C: 'Kertas karton', D: 'Batu kerikil' }, correct: 'A', explain: 'Tepat! Bahan pangan lokal kaya gizi dan mudah ditemukan di daerah kita.' },
+            { topic: 'Busana & Motif', q: 'Motif hias pada kain daerah sering terinspirasi dari...', options: { A: 'Bunga, daun, hewan, atau bentuk alam', B: 'Pesan kesalahan komputer', C: 'Tanda silang acak', D: 'Kabel listrik' }, correct: 'A', explain: 'Benar! Alam sekitar menjadi sumber inspirasi motif tradisional.' },
+            { topic: 'Gotong Royong', q: 'Membersihkan lingkungan kampung bersama warga disebut...', options: { A: 'Gotong royong', B: 'Berlomba lari', C: 'Bersembunyi', D: 'Menjual barang' }, correct: 'A', explain: 'Tepat! Gotong royong membuat pekerjaan berat menjadi ringan.' },
+            { topic: 'Menjaga Tradisi', q: 'Cara sederhana melestarikan lagu atau cerita daerah sejak kecil adalah...', options: { A: 'Mempelajari dan menyanyikannya dengan gembira', B: 'Melupakannya sama sekali', C: 'Menertawakannya', D: 'Merobek buku cerita' }, correct: 'A', explain: 'Benar! Mengenal budaya daerah menumbuhkan rasa bangga pada identitas sendiri.' }
+          ]
+        };
+
+        // ---------- KELAS 2 ----------
+        bank[2] = {
+          ipas: [
+            { topic: 'Pertumbuhan Makhluk Hidup', q: 'Anak ayam menetas dari...', options: { A: 'Telur', B: 'Biji mangga', C: 'Daun kering', D: 'Batu kali' }, correct: 'A', explain: 'Benar! Ayam berkembang biak dengan bertelur.' },
+            { topic: 'Bagian Tumbuhan', q: 'Bagian tumbuhan yang umumnya berada di dalam tanah untuk menyerap air adalah...', options: { A: 'Akar', B: 'Bunga', C: 'Buah', D: 'Daun' }, correct: 'A', explain: 'Tepat! Akar menyerap air dan zat hara dari dalam tanah.' },
+            { topic: 'Wujud Benda', q: 'Air yang dimasukkan ke dalam botol akan mengikuti bentuk...', options: { A: 'Botol yang ditempatinya', B: 'Kertas lipat', C: 'Besi pejal', D: 'Awan' }, correct: 'A', explain: 'Benar! Zat cair mengikuti bentuk wadahnya.' },
+            { topic: 'Sumber Energi', q: 'Panas dan cahaya alami terbesar di Bumi berasal dari...', options: { A: 'Matahari', B: 'Senter kecil', C: 'Lampu meja', D: 'Kipas angin' }, correct: 'A', explain: 'Tepat! Matahari adalah sumber energi panas dan cahaya alami.' },
+            { topic: 'Hewan & Habitat', q: 'Ikan bernapas di dalam air menggunakan...', options: { A: 'Insang', B: 'Sayap', C: 'Paruh', D: 'Cangkang' }, correct: 'A', explain: 'Benar! Insang membantu ikan mengambil oksigen yang terlarut di air.' },
+            { topic: 'Kesehatan Gigi', q: 'Agar gigi tetap kuat dan tidak mudah berlubang, kita sebaiknya menyikat gigi...', options: { A: 'Setelah sarapan dan sebelum tidur', B: 'Hanya setahun sekali', C: 'Sambil makan permen manis terus-menerus', D: 'Dengan batu pasir' }, correct: 'A', explain: 'Tepat! Menyikat gigi pagi dan malam menjaga kesehatan gigi.' },
+            { topic: 'Perubahan Wujud', q: 'Es batu yang diletakkan di piring hangat lama-kelamaan akan...', options: { A: 'Mencair menjadi air', B: 'Menjadi batu akik', C: 'Hilang tanpa berubah wujud', D: 'Menjadi kayu' }, correct: 'A', explain: 'Benar! Es batu mencair ketika menerima kalor/panas.' },
+            { topic: 'Menjaga Lingkungan', q: 'Sampah organik seperti sisa sayur dapat diolah menjadi...', options: { A: 'Kompos untuk menyuburkan tanaman', B: 'Kaca jendela', C: 'Baterai ponsel', D: 'Asbes atap' }, correct: 'A', explain: 'Tepat! Kompos membantu menyuburkan tanah tanaman.' }
+          ],
+          matematika: [
+            { topic: 'Penjumlahan Puluhan', q: '24 + 13 = ...', options: { A: '37', B: '35', C: '47', D: '27' }, correct: 'A', explain: 'Benar! 24 + 13 = 37.' },
+            { topic: 'Pengurangan Puluhan', q: '48 - 15 = ...', options: { A: '33', B: '32', C: '23', D: '43' }, correct: 'A', explain: 'Tepat! 48 - 15 = 33.' },
+            { topic: 'Nilai Tempat', q: 'Pada bilangan 56, angka 5 menempati nilai tempat...', options: { A: 'Puluhan', B: 'Satuan', C: 'Ratusan', D: 'Ribuan' }, correct: 'A', explain: 'Benar! 56 terdiri dari 5 puluhan dan 6 satuan.' },
+            { topic: 'Perkalian Awal', q: '3 × 4 sama artinya dengan...', options: { A: '4 + 4 + 4', B: '3 + 4', C: '4 - 3', D: '3 + 3' }, correct: 'A', explain: 'Tepat! 3 × 4 adalah 3 kelompok masing-masing berisi 4, hasilnya 12.' },
+            { topic: 'Pengukuran Panjang', q: 'Alat ukur panjang yang biasa dipakai untuk mengukur buku tulis adalah...', options: { A: 'Penggaris', B: 'Timbangan kue', C: 'Jam dinding', D: 'Termometer' }, correct: 'A', explain: 'Benar! Penggaris digunakan untuk mengukur panjang benda kecil dalam sentimeter (cm).' },
+            { topic: 'Pengukuran Waktu', q: 'Jarum panjang di angka 12 dan jarum pendek di angka 7 menunjukkan pukul...', options: { A: '07.00', B: '12.07', C: '06.30', D: '08.00' }, correct: 'A', explain: 'Tepat! Jarum pendek di 7 dan jarum panjang tepat di 12 berarti pukul 07.00.' },
+            { topic: 'Penjumlahan Ratusan Kecil', q: '120 + 30 = ...', options: { A: '150', B: '140', C: '160', D: '123' }, correct: 'A', explain: 'Benar! 120 + 30 = 150.' },
+            { topic: 'Pengurangan Cerita', q: 'Di keranjang ada 35 jeruk, terjual 12 jeruk. Sisa jeruk adalah...', options: { A: '23', B: '25', C: '47', D: '13' }, correct: 'A', explain: 'Tepat! 35 - 12 = 23 jeruk.' }
+          ],
+          bahasa_indonesia: [
+            { topic: 'Tanda Baca', q: 'Kalimat berita diakhiri dengan tanda baca...', options: { A: 'Titik (.)', B: 'Tanya (?)', C: 'Seru (!)', D: 'Koma (,)' }, correct: 'A', explain: 'Benar! Kalimat berita diakhiri tanda titik (.).' },
+            { topic: 'Kalimat Tanya', q: 'Kata tanya yang tepat untuk menanyakan jumlah benda adalah...', options: { A: 'Berapa', B: 'Di mana', C: 'Mengapa', D: 'Kapan' }, correct: 'A', explain: 'Tepat! "Berapa" dipakai untuk menanyakan jumlah atau banyaknya sesuatu.' },
+            { topic: 'Sinonim Sederhana', q: 'Kata yang memiliki makna mirip dengan "besar" adalah...', options: { A: 'Raksasa / luas', B: 'Kecil', C: 'Sempit', D: 'Pendek' }, correct: 'A', explain: 'Benar! Makna yang selaras dengan besar antara lain luas atau raksasa.' },
+            { topic: 'Menulis Tegak / Rapi', q: 'Nama orang dan awal kalimat ditulis menggunakan huruf...', options: { A: 'Kapital (huruf besar)', B: 'Semua huruf kecil', C: 'Angka semua', D: 'Tanda seru' }, correct: 'A', explain: 'Tepat! Awal kalimat dan nama diri menggunakan huruf kapital.' },
+            { topic: 'Memahami Cerita', q: 'Tokoh utama dalam sebuah cerita adalah tokoh yang...', options: { A: 'Paling sering muncul dan menggerakkan cerita', B: 'Tidak pernah disebut sama sekali', C: 'Hanya ada di sampul belakang', D: 'Selalu diam di pojok' }, correct: 'A', explain: 'Benar! Tokoh utama menjadi pusat peristiwa dalam cerita.' },
+            { topic: 'Kosakata Sehari-hari', q: 'Tempat meminjam dan membaca buku di sekolah disebut...', options: { A: 'Perpustakaan', B: 'Kantin', C: 'Lapangan', D: 'Garasi' }, correct: 'A', explain: 'Tepat! Perpustakaan menyediakan banyak buku bacaan dan belajar.' }
+          ],
+          pancasila: [
+            { topic: 'Keadilan Sosial', q: 'Sila kelima Pancasila berbunyi Keadilan sosial bagi seluruh...', options: { A: 'Rakyat Indonesia', B: 'Kota besar saja', C: 'Pemain bola', D: 'Orang dewasa saja' }, correct: 'A', explain: 'Benar! Sila ke-5 berbunyi "Keadilan sosial bagi seluruh rakyat Indonesia".' },
+            { topic: 'Kerja Sama di Kelas', q: 'Piket kelas sebaiknya dilaksanakan oleh...', options: { A: 'Semua anggota regu piket secara bersama-sama', B: 'Satu orang saja selamanya', C: 'Petugas kebersihan sekolah saja', D: 'Pengunjung luar' }, correct: 'A', explain: 'Tepat! Piket bersama membuat kelas bersih dan menumbuhkan kerja sama.' },
+            { topic: 'Menghargai Perbedaan', q: 'Jika teman berbeda kesukaan makanan dengan kita, sikap yang tepat adalah...', options: { A: 'Menghargainya dan tidak mengejek', B: 'Memaksanya makan makanan kita', C: 'Menjauhinya', D: 'Menertawakannya' }, correct: 'A', explain: 'Benar! Menghargai perbedaan membuat pertemanan rukun.' },
+            { topic: 'Hak & Kewajiban', q: 'Mendapatkan pelajaran di kelas adalah hak siswa, sedangkan kewajiban siswa adalah...', options: { A: 'Belajar dan menaati tata tertib', B: 'Membuat gaduh terus', C: 'Merusak bangku', D: 'Datang terlambat sengaja' }, correct: 'A', explain: 'Tepat! Hak dan kewajiban berjalan seimbang.' },
+            { topic: 'Musyawarah Kecil', q: 'Menentukan ketua kelompok piket dengan berdiskusi baik disebut...', options: { A: 'Musyawarah', B: 'Paksaan', C: 'Pertengkaran', D: 'Pengabaian' }, correct: 'A', explain: 'Benar! Musyawarah membantu mencapai kesepakatan bersama.' },
+            { topic: 'Cinta Tanah Air', q: 'Menyanyikan lagu kebangsaan Indonesia Raya dilakukan dengan sikap...', options: { A: 'Berdiri tegak dan khidmat', B: 'Berlari-lari', C: 'Berbaring', D: 'Mengobrol keras' }, correct: 'A', explain: 'Tepat! Sikap hormat menunjukkan rasa cinta tanah air.' }
+          ],
+          seni_budaya: [
+            { topic: 'Pola Irama', q: 'Pola ketukan yang berulang secara teratur membentuk...', options: { A: 'Irama', B: 'Batu kapur', C: 'Kotak surat', D: 'Lampu jalan' }, correct: 'A', explain: 'Benar! Pengulangan bunyi teratur membentuk pola irama.' },
+            { topic: 'Bahan Alam', q: 'Biji-bijian kering seperti kacang hijau atau jagung dapat dipakai untuk...', options: { A: 'Menghias gambar kolase', B: 'Membuat ban mobil', C: 'Mengisi tinta spidol', D: 'Membuat kaca' }, correct: 'A', explain: 'Tepat! Biji kering menciptakan tekstur menarik pada karya kolase.' },
+            { topic: 'Gerak Sehari-hari', q: 'Meniru gerak daun tertiup angin sepoi-sepoi menggunakan gerak...', options: { A: 'Lembut dan mengayun', B: 'Kaku dan meloncat tinggi terus', C: 'Menendang keras', D: 'Memukul meja' }, correct: 'A', explain: 'Benar! Gerak mengayun lembut sesuai sifat daun tertiup angin.' },
+            { topic: 'Warna Hangat', q: 'Warna yang memberi kesan hangat dan cerah seperti api dan matahari adalah...', options: { A: 'Merah dan jingga', B: 'Biru tua dan abu-abu', C: 'Hitam pekat', D: 'Cokelat tanah saja' }, correct: 'A', explain: 'Tepat! Merah dan jingga termasuk warna hangat.' },
+            { topic: 'Merawat Karya', q: 'Setelah gambar selesai diwarnai, sebaiknya disimpan di tempat yang...', options: { A: 'Kering dan tidak terlipat sembarangan', B: 'Tergenangi air', C: 'Diinjak-injak', D: 'Terbakar' }, correct: 'A', explain: 'Benar! Menyimpan karya dengan baik menjaga kerapiannya.' },
+            { topic: 'Alat Musik Ritmis', q: 'Alat musik yang tidak bernada tetapi mengatur ketukan disebut alat musik...', options: { A: 'Ritmis', B: 'Papan tulis', C: 'Penggaris', D: 'Peta dinding' }, correct: 'A', explain: 'Tepat! Alat musik ritmis seperti rebana/tamborin mengatur ketukan.' }
+          ],
+          pjok: [
+            { topic: 'Gerak Nonlokomotor', q: 'Meregangkan tangan dan membungkuk di tempat tanpa berpindah disebut gerak...', options: { A: 'Nonlokomotor', B: 'Berlari jauh', C: 'Berenang', D: 'Bersepeda' }, correct: 'A', explain: 'Benar! Gerak nonlokomotor dilakukan tanpa berpindah tempat.' },
+            { topic: 'Melompat', q: 'Saat mendarat setelah melompat, lutut sebaiknya sedikit...', options: { A: 'Mengeper (menekuk lembut)', B: 'Dikunci lurus kaku', C: 'Dihantamkan ke lantai', D: 'Disilangkan' }, correct: 'A', explain: 'Tepat! Mendarat dengan lutut mengeper mengurangi benturan pada sendi.' },
+            { topic: 'Aturan Permainan', q: 'Ketika bermain bersama teman, sikap sportif berarti...', options: { A: 'Menerima hasil dengan lapang dada dan jujur', B: 'Marah bila kalah', C: 'Berbohong saat terkena bola', D: 'Mendorong teman' }, correct: 'A', explain: 'Benar! Sportivitas membuat permainan sehat dan adil.' },
+            { topic: 'Pakaian Olahraga', q: 'Saat berolahraga sebaiknya memakai pakaian yang...', options: { A: 'Menyerap keringat dan leluasa bergerak', B: 'Terlalu sempit dan kaku', C: 'Mantel tebal hujan deras', D: 'Jas hujan plastik tertutup' }, correct: 'A', explain: 'Tepat! Pakaian nyaman membantu tubuh bergerak bebas.' },
+            { topic: 'Keseimbangan', q: 'Berdiri dengan satu kaki sambil merentangkan tangan melatih...', options: { A: 'Keseimbangan tubuh', B: 'Indra penciuman', C: 'Kemampuan menulis', D: 'Daya ingat angka' }, correct: 'A', explain: 'Benar! Merentangkan tangan membantu menjaga keseimbangan.' },
+            { topic: 'Minum Air', q: 'Setelah berolahraga, kita perlu minum air putih secukupnya untuk...', options: { A: 'Mengganti cairan tubuh yang keluar', B: 'Membuat perut kembung berlebihan', C: 'Mengganti sarapan', D: 'Menghindari tidur' }, correct: 'A', explain: 'Tepat! Air putih membantu mengembalikan kesegaran tubuh.' }
+          ],
+          muatan_lokal: [
+            { topic: 'Ungkapan Sopan Daerah', q: 'Berbicara kepada orang yang lebih tua dengan tutur kata halus menunjukkan...', options: { A: 'Tata krama yang baik', B: 'Ketidaksopanan', C: 'Kesombongan', D: 'Acuh tak acuh' }, correct: 'A', explain: 'Benar! Tutur kata santun adalah nilai luhur di berbagai daerah.' },
+            { topic: 'Permainan Rakyat', q: 'Permainan congklak atau petak umpet biasanya dimainkan secara...', options: { A: 'Bersama teman-teman', B: 'Sendirian di ruang gelap', C: 'Sambil mengendarai motor', D: 'Di tengah jalan raya' }, correct: 'A', explain: 'Tepat! Permainan rakyat mendorong interaksi dan keakraban.' },
+            { topic: 'Kue Tradisional', q: 'Banyak kue tradisional dibungkus daun pisang karena...', options: { A: 'Memberi aroma alami dan ramah lingkungan', B: 'Tidak bisa dibuka', C: 'Lebih mahal dari emas', D: 'Mengandung logam' }, correct: 'A', explain: 'Benar! Daun pisang memberi aroma khas serta mudah terurai.' },
+            { topic: 'Lingkungan Sekitar', q: 'Menjaga kebersihan sungai dan selokan di lingkungan sekitar membantu mencegah...', options: { A: 'Genangan dan banjir saat hujan', B: 'Tumbuhnya bunga', C: 'Sinar matahari', D: 'Angin sepoi' }, correct: 'A', explain: 'Tepat! Saluran air yang bersih mengalir lancar.' },
+            { topic: 'Cerita Rakyat', q: 'Pesan moral dalam cerita rakyat biasanya mengajak kita untuk...', options: { A: 'Berbuat baik, jujur, dan saling menolong', B: 'Saling menyakiti', C: 'Bersikap serakah', D: 'Melupakan sopan santun' }, correct: 'A', explain: 'Benar! Cerita rakyat kaya pesan kebaikan.' },
+            { topic: 'Bangga Budaya', q: 'Mengenal pakaian adat dan tarian daerah membuat kita...', options: { A: 'Semakin mencintai keragaman budaya bangsa', B: 'Merasa paling hebat sendiri', C: 'Meremehkan daerah lain', D: 'Enggan belajar' }, correct: 'A', explain: 'Tepat! Keragaman budaya adalah kekayaan bersama.' }
+          ]
+        };
+
+        // ---------- KELAS 3 ----------
+        bank[3] = {
+          ipas: [
+            { topic: 'Ciri Makhluk Hidup', q: 'Makhluk hidup memerlukan makanan, air, udara, serta mengalami...', options: { A: 'Pertumbuhan dan perkembangan', B: 'Perubahan menjadi batu', C: 'Hilangnya kebutuhan bernapas', D: 'Berhenti bergerak selamanya' }, correct: 'A', explain: 'Benar! Makhluk hidup tumbuh dan berkembang seiring waktu.' },
+            { topic: 'Benda Padat, Cair, Gas', q: 'Udara di dalam balon termasuk contoh wujud benda...', options: { A: 'Gas', B: 'Padat keras', C: 'Cair kental', D: 'Logam' }, correct: 'A', explain: 'Tepat! Udara mengisi seluruh ruang balon dan berwujud gas.' },
+            { topic: 'Penggolongan Hewan', q: 'Hewan pemakan tumbuhan disebut...', options: { A: 'Herbivor', B: 'Karnivor', C: 'Omnivor', D: 'Dekomposer' }, correct: 'A', explain: 'Benar! Herbivor memakan tumbuhan, seperti sapi, kambing, dan kelinci.' },
+            { topic: 'Cuaca & Musim', q: 'Angin kencang, awan gelap tebal, dan suhu udara yang menurun sering menandakan akan...', options: { A: 'Turun hujan', B: 'Terjadi gerhana total', C: 'Salju abadi di khatulistiwa', D: 'Malam berubah menjadi pagi dalam detik' }, correct: 'A', explain: 'Tepat! Awan mendung tebal sering diikuti hujan.' },
+            { topic: 'Perubahan Wujud', q: 'Peristiwa berubahnya uap air menjadi titik-titik air disebut...', options: { A: 'Mengembun', B: 'Menyublim', C: 'Membeku', D: 'Menguap' }, correct: 'A', explain: 'Benar! Uap air yang mendingin dapat mengembun menjadi titik air.' },
+            { topic: 'Pencernaan & Gizi', q: 'Buah dan sayur banyak mengandung vitamin dan serat yang baik untuk...', options: { A: 'Kesehatan tubuh dan pencernaan', B: 'Membuat pensil tajam', C: 'Mengisi baterai', D: 'Mengeraskan besi' }, correct: 'A', explain: 'Tepat! Vitamin dan serat mendukung daya tahan tubuh dan pencernaan.' },
+            { topic: 'Sifat Benda Padat', q: 'Benda padat memiliki bentuk dan volume yang...', options: { A: 'Tetap meskipun dipindahkan wadahnya', B: 'Selalu berubah seperti asap', C: 'Mengalir seperti air', D: 'Tidak terukur' }, correct: 'A', explain: 'Benar! Bentuk benda padat tidak berubah hanya karena pindah tempat.' },
+            { topic: 'Menjaga Alam', q: 'Menanam pohon di pekarangan sekolah membantu udara terasa lebih...', options: { A: 'Sejuk dan segar', B: 'Pengap dan berdebu', C: 'Bising sekali', D: 'Gelap gulita' }, correct: 'A', explain: 'Tepat! Pohon memberi keteduhan dan menyegarkan udara.' }
+          ],
+          matematika: [
+            { topic: 'Penjumlahan Ribuan Kecil', q: '245 + 132 = ...', options: { A: '377', B: '367', C: '477', D: '277' }, correct: 'A', explain: 'Benar! 245 + 132 = 377.' },
+            { topic: 'Pengurangan', q: '500 - 175 = ...', options: { A: '325', B: '375', C: '425', D: '225' }, correct: 'A', explain: 'Tepat! 500 - 175 = 325.' },
+            { topic: 'Perkalian', q: '6 × 7 = ...', options: { A: '42', B: '36', C: '48', D: '49' }, correct: 'A', explain: 'Benar! 6 × 7 = 42.' },
+            { topic: 'Pembagian', q: '36 : 6 = ...', options: { A: '6', B: '5', C: '7', D: '8' }, correct: 'A', explain: 'Tepat! Karena 6 × 6 = 36, maka 36 : 6 = 6.' },
+            { topic: 'Pecahan Sederhana', q: 'Satu loyang kue dipotong menjadi 4 bagian sama besar. Satu bagian bernilai...', options: { A: '1/4', B: '1/2', C: '3/4', D: '4/1' }, correct: 'A', explain: 'Benar! Satu dari empat bagian sama besar adalah 1/4.' },
+            { topic: 'Satuan Panjang', q: '2 meter sama dengan ... sentimeter (cm).', options: { A: '200 cm', B: '20 cm', C: '2.000 cm', D: '2 cm' }, correct: 'A', explain: 'Tepat! 1 meter = 100 cm, jadi 2 meter = 200 cm.' },
+            { topic: 'Satuan Berat', q: '3 kilogram sama dengan ... gram.', options: { A: '3.000 gram', B: '300 gram', C: '30 gram', D: '3 gram' }, correct: 'A', explain: 'Benar! 1 kg = 1.000 gram, sehingga 3 kg = 3.000 gram.' },
+            { topic: 'Keliling Persegi Sederhana', q: 'Sebuah persegi memiliki panjang sisi 5 cm. Kelilingnya adalah...', options: { A: '20 cm', B: '25 cm', C: '10 cm', D: '15 cm' }, correct: 'A', explain: 'Tepat! Keliling persegi = 4 × sisi = 4 × 5 cm = 20 cm.' }
+          ],
+          bahasa_indonesia: [
+            { topic: 'Ide Pokok Paragraf', q: 'Ide pokok suatu paragraf adalah...', options: { A: 'Gagasan utama yang menjadi inti pembahasan paragraf', B: 'Jumlah tanda koma di akhir kalimat', C: 'Halaman terakhir buku', D: 'Warna sampul depan' }, correct: 'A', explain: 'Benar! Ide pokok memuat inti informasi yang ingin disampaikan.' },
+            { topic: 'Kalimat Perintah', q: 'Kalimat berikut yang termasuk kalimat perintah adalah...', options: { A: 'Tutuplah pintu kelas setelah masuk!', B: 'Di mana letak buku cerita itu?', C: 'Hari ini cuaca sangat cerah.', D: 'Wah, indah sekali pemandangan ini!' }, correct: 'A', explain: 'Tepat! Kalimat perintah meminta seseorang melakukan suatu tindakan.' },
+            { topic: 'Antonim Sederhana', q: 'Lawan kata (antonim) dari "ramai" adalah...', options: { A: 'Sepi', B: 'Penuh', C: 'Riah', D: 'Banyak' }, correct: 'A', explain: 'Benar! Lawan kata ramai adalah sepi.' },
+            { topic: 'Pengumuman Sekolah', q: 'Dalam pengumuman kegiatan sekolah, informasi penting yang wajib ada adalah...', options: { A: 'Waktu, tempat, dan jenis kegiatan', B: 'Harga sepatu baru', C: 'Resep masakan', D: 'Ramalan cuaca tahun depan' }, correct: 'A', explain: 'Tepat! Informasi waktu, tempat, dan kegiatan memudahkan pembaca hadir tepat waktu.' },
+            { topic: 'Kamus & Kosakata', q: 'Arti kata "lestari" dalam pelestarian alam adalah...', options: { A: 'Tetap seperti semula; tidak punah', B: 'Rusak total', C: 'Hilang selamanya', D: 'Menjadi kering kerontang' }, correct: 'A', explain: 'Benar! Lestari berarti tetap terjaga kelangsungannya.' },
+            { topic: 'Menyusun Laporan Singkat', q: 'Saat mengamati tanaman kacang hijau, kita sebaiknya mencatat...', options: { A: 'Perubahan tinggi dan daun dari hari ke hari', B: 'Warna baju tetangga', C: 'Nomor rumah tetangga', D: 'Harga televisi' }, correct: 'A', explain: 'Tepat! Catatan pengamatan memuat fakta yang diamati secara runtut.' }
+          ],
+          pancasila: [
+            { topic: 'Persatuan Indonesia', q: 'Sila ketiga Pancasila berbunyi...', options: { A: 'Persatuan Indonesia', B: 'Kemanusiaan yang adil dan beradab', C: 'Ketuhanan Yang Maha Esa', D: 'Keadilan sosial bagi seluruh rakyat Indonesia' }, correct: 'A', explain: 'Benar! Sila ketiga adalah Persatuan Indonesia.' },
+            { topic: 'Keragaman di Sekolah', q: 'Teman-teman di kelas berasal dari berbagai daerah. Sikap yang mempererat persatuan adalah...', options: { A: 'Saling menghormati dan berteman dengan semua', B: 'Membentuk kelompok tertutup yang mengejek teman lain', C: 'Menertawakan logat bicara teman', D: 'Memilih-milih teman hanya yang sama' }, correct: 'A', explain: 'Tepat! Saling menghargai memperkuat persatuan di sekolah.' },
+            { topic: 'Musyawarah Mufakat', q: 'Jika pendapat kita belum terpilih saat musyawarah kelas, sikap yang baik adalah...', options: { A: 'Menerima keputusan bersama dengan lapang dada', B: 'Mengambek dan merusak hasil rapat', C: 'Berteriak tidak adil', D: 'Menolak bekerja sama' }, correct: 'A', explain: 'Benar! Keputusan bersama yang sudah disepakati sebaiknya didukung.' },
+            { topic: 'Kewajiban di Rumah', q: 'Membantu orang tua menjaga kebersihan rumah termasuk...', options: { A: 'Kewajiban anak di rumah', B: 'Hak untuk bermalas-malasan', C: 'Tugas polisi saja', D: 'Larangan sekolah' }, correct: 'A', explain: 'Tepat! Membantu pekerjaan rumah adalah bentuk bakti dan kewajiban.' },
+            { topic: 'Semboyan Negara', q: 'Semboyan Bhinneka Tunggal Ika memiliki makna...', options: { A: 'Berbeda-beda tetapi tetap satu jua', B: 'Semua harus seragam tanpa pengecualian', C: 'Satu daerah menguasai daerah lain', D: 'Perbedaan harus dihilangkan' }, correct: 'A', explain: 'Benar! Bhinneka Tunggal Ika bermakna berbeda-beda tetapi tetap satu.' },
+            { topic: 'Tolong-Menolong', q: 'Melihat teman jatuh saat berjalan di halaman sekolah, tindakan kita adalah...', options: { A: 'Menolongnya dan melapor ke guru jika terluka', B: 'Menertawakannya', C: 'Lari meninggalkannya', D: 'Mendorongnya lagi' }, correct: 'A', explain: 'Tepat! Saling menolong mencerminkan nilai kemanusiaan.' }
+          ],
+          seni_budaya: [
+            { topic: 'Unsur Rupa', q: 'Titik, garis, bidang, dan warna termasuk unsur-unsur...', options: { A: 'Seni rupa', B: 'Perhitungan pajak', C: 'Peta jalan tol', D: 'Jadwal kereta' }, correct: 'A', explain: 'Benar! Unsur tersebut membentuk karya seni rupa.' },
+            { topic: 'Dekoratif', q: 'Motif hias yang menyederhanakan bentuk asli tanpa menghilangkan ciri utamanya disebut...', options: { A: 'Motif dekoratif', B: 'Gambar teknik mesin', C: 'Grafik batang', D: 'Peta buta' }, correct: 'A', explain: 'Tepat! Gambar dekoratif menonjolkan keindahan hiasan dan pola.' },
+            { topic: 'Tempo Lagu', q: 'Lagu anak yang riang dan bersemangat biasanya dinyanyikan dengan tempo...', options: { A: 'Sedang hingga agak cepat', B: 'Sangat lambat seperti tidur', C: 'Tanpa irama', D: 'Berbisik saja' }, correct: 'A', explain: 'Benar! Tempo yang sesuai memperkuat suasana lagu.' },
+            { topic: 'Lipat Kertas (Origami)', q: 'Melipat kertas menjadi bentuk perahu atau burung melatih...', options: { A: 'Ketelitian dan keterampilan tangan', B: 'Kekuatan mengangkat besi', C: 'Kecepatan lari jarak jauh', D: 'Kemampuan menyelam' }, correct: 'A', explain: 'Tepat! Lipatan yang rapi membutuhkan ketelitian.' },
+            { topic: 'Properti Tari', q: 'Selendang yang digunakan penari saat menari merupakan contoh...', options: { A: 'Properti tari', B: 'Papan skor', C: 'Alat ukur suhu', D: 'Kamus bahasa' }, correct: 'A', explain: 'Benar! Selendang termasuk perlengkapan/properti pendukung tari.' },
+            { topic: 'Karya Daur Ulang', q: 'Botol plastik bekas bersih dapat diubah menjadi pot tanaman gantung untuk...', options: { A: 'Mengurangi sampah plastik dan memperindah taman', B: 'Mencemari tanah', C: 'Menghalangi jalan', D: 'Membuat air keruh' }, correct: 'A', explain: 'Tepat! Memanfaatkan kembali barang bekas mengurangi limbah.' }
+          ],
+          pjok: [
+            { topic: 'Kombinasi Gerak', q: 'Berlari lalu melompat melewati rintangan rendah melatih...', options: { A: 'Kelincahan dan koordinasi gerak', B: 'Keterampilan menjahit', C: 'Daya ingat huruf', D: 'Kepekaan rasa manis' }, correct: 'A', explain: 'Benar! Kombinasi lari dan lompat melatih koordinasi tubuh.' },
+            { topic: 'Permainan Bola Besar', q: 'Menendang bola menggunakan kaki bagian dalam umum dilakukan pada permainan...', options: { A: 'Sepak bola', B: 'Bulu tangkis', C: 'Tenis meja', D: 'Catur' }, correct: 'A', explain: 'Tepat! Menendang bola adalah keterampilan dasar sepak bola.' },
+            { topic: 'Keseimbangan Dinamis', q: 'Berjalan lurus di atas garis atau balok titian rendah melatih...', options: { A: 'Keseimbangan saat bergerak', B: 'Kekuatan gigi', C: 'Kecepatan mengetik', D: 'Kemampuan berhitung' }, correct: 'A', explain: 'Tepat! Menjaga keseimbangan saat berjalan melatih kontrol tubuh.' },
+            { topic: 'Aturan Keselamatan', q: 'Saat bermain kejar-kejaran di halaman, kita menghindari area yang...', options: { A: 'Licin atau banyak benda tajam', B: 'Luas dan rata', C: 'Aman dari lalu lintas', D: 'Sudah disetujui guru' }, correct: 'A', explain: 'Tepat! Menghindari permukaan licin mencegah terpeleset.' },
+            { topic: 'Istirahat Cukup', q: 'Tidur malam yang cukup membantu tubuh...', options: { A: 'Memulihkan tenaga untuk belajar dan bermain esok hari', B: 'Menjadi selalu mengantuk di kelas', C: 'Melupakan pelajaran', D: 'Kehilangan energi' }, correct: 'A', explain: 'Benar! Istirahat cukup sangat penting bagi pertumbuhan anak.' },
+            { topic: 'Kerja Sama Tim', q: 'Dalam permainan beregu, kunci utama bermain kompak adalah...', options: { A: 'Saling percaya, berkomunikasi, dan menaati aturan', B: 'Bermain sendiri tanpa peduli teman', C: 'Menyalahkan teman saat kalah', D: 'Melanggar aturan wasit' }, correct: 'A', explain: 'Tepat! Kerja sama yang baik membuat tim solid.' }
+          ],
+          muatan_lokal: [
+            { topic: 'Rumah Adat / Arsitektur', q: 'Banyak rumah tradisional di Indonesia dibangun dengan panggung atau ventilasi baik agar...', options: { A: 'Sirkulasi udara lancar dan menyesuaikan kondisi lingkungan', B: 'Tidak bisa dimasuki orang', C: 'Mudah roboh', D: 'Menghalangi cahaya matahari sepanjang tahun' }, correct: 'A', explain: 'Tepat! Bentuk bangunan tradisional menyesuaikan iklim dan lingkungan setempat.' },
+            { topic: 'Bahasa Daerah', q: 'Menggunakan kata-kata santun dalam bahasa daerah saat menyapa sesepuh menunjukkan...', options: { A: 'Penghormatan terhadap budaya lokal', B: 'Sikap tidak peduli', C: 'Ketidaktahuan aturan', D: 'Sikap kasar' }, correct: 'A', explain: 'Benar! Bahasa daerah yang santun mempererat kekeluargaan.' },
+            { topic: 'Alat Musik Tradisional', q: 'Angklung dimainkan dengan cara...', options: { A: 'Digoyangkan sehingga tabung bambunya berbunyi', B: 'Ditiup seperti terompet', C: 'Dipetik senarnya', D: 'Ditekan tutsnya' }, correct: 'A', explain: 'Tepat! Angklung berbunyi saat digoyangkan dengan tepat.' },
+            { topic: 'Pertanian & Alam Lokal', q: 'Menjaga kelestarian sawah, kebun, dan hutan desa membantu menjaga...', options: { A: 'Ketersediaan pangan dan air bersih', B: 'Polusi udara tinggi', C: 'Tumpukan sampah', D: 'Kerusakan jalan' }, correct: 'A', explain: 'Benar! Alam yang lestari menopang kehidupan warga.' },
+            { topic: 'Kerajinan Daerah', q: 'Anyaman bambu banyak dibuat oleh pengrajin daerah karena bambu...', options: { A: 'Mudah dibelah, lentur, dan banyak tumbuh di sekitar', B: 'Berwujud cair', C: 'Sangat berat seperti baja', D: 'Tidak bisa dianyam' }, correct: 'A', explain: 'Tepat! Bambu lentur dan kuat untuk berbagai anyaman.' },
+            { topic: 'Festival Budaya', q: 'Pawai budaya di sekolah atau desa bertujuan untuk...', options: { A: 'Memperkenalkan dan melestarikan kekayaan budaya setempat', B: 'Menimbulkan keributan', C: 'Membuang-buang waktu tanpa makna', D: 'Merusak tanaman hias' }, correct: 'A', explain: 'Benar! Kegiatan budaya menumbuhkan kebanggaan dan kebersamaan.' }
+          ]
+        };
+
+        // ---------- KELAS 4 ----------
+        bank[4] = {
+          ipas: [
+            { topic: 'Gaya & Gerak', q: 'Menendang bola atau menarik pintu termasuk contoh gaya berupa...', options: { A: 'Dorongan dan tarikan', B: 'Perubahan warna cat', C: 'Penguapan air', D: 'Pembekuan es' }, correct: 'A', explain: 'Benar! Gaya dapat berupa tarikan atau dorongan yang memengaruhi gerak benda.' },
+            { topic: 'Bagian Tubuh Tumbuhan', q: 'Proses pembuatan makanan pada tumbuhan hijau dengan bantuan cahaya matahari disebut...', options: { A: 'Fotosintesis', B: 'Pengembunan', C: 'Pelapukan', D: 'Penguapan' }, correct: 'A', explain: 'Tepat! Fotosintesis terjadi terutama pada bagian daun yang mengandung klorofil.' },
+            { topic: 'Wujud & Sifat Zat', q: 'Benda cair dapat mengalir dari tempat tinggi ke tempat rendah dan menekan ke...', options: { A: 'Segala arah', B: 'Atas saja', C: 'Satu titik saja', D: 'Luar angkasa' }, correct: 'A', explain: 'Benar! Zat cair menekan ke segala arah dan permukaannya selalu datar saat tenang.' },
+            { topic: 'Perubahan Wujud Zat', q: 'Kapur barus yang diletakkan di lemari lama-kelamaan mengecil dan habis tanpa menjadi cair. Proses ini disebut...', options: { A: 'Menyublim', B: 'Membeku', C: 'Mencair', D: 'Mengembun' }, correct: 'A', explain: 'Tepat! Menyublim adalah perubahan wujud dari padat langsung menjadi gas.' },
+            { topic: 'Rangka & Gerak Manusia', q: 'Rangka tubuh manusia berfungsi antara lain untuk menopang tubuh dan...', options: { A: 'Melindungi organ dalam yang penting seperti otak dan jantung', B: 'Menghasilkan cahaya sendiri', C: 'Mengganti darah', D: 'Mengatur cuaca' }, correct: 'A', explain: 'Benar! Tengkorak melindungi otak dan tulang rusuk melindungi jantung serta paru-paru.' },
+            { topic: 'Siklus Hidup', q: 'Urutan metamorfosis sempurna kupu-kupu yang tepat adalah...', options: { A: 'Telur → ulat (larva) → kepompong (pupa) → kupu-kupu', B: 'Telur → kupu-kupu → kepompong → ulat', C: 'Kepompong → telur → ulat → kupu-kupu', D: 'Ulat → telur → kupu-kupu → kepompong' }, correct: 'A', explain: 'Tepat! Kupu-kupu mengalami metamorfosis sempurna melalui tahap kepompong.' },
+            { topic: 'Sumber Bunyi', q: 'Bunyi dihasilkan oleh benda yang...', options: { A: 'Bergetar', B: 'Diam membeku', C: 'Berubah menjadi cair', D: 'Menghilang' }, correct: 'A', explain: 'Benar! Getaran benda merambat melalui medium sehingga terdengar sebagai bunyi.' },
+            { topic: 'Pelestarian Lingkungan', q: 'Menggunakan tas belanja kain yang dapat dipakai berulang kali membantu...', options: { A: 'Mengurangi sampah plastik sekali pakai', B: 'Menambah tumpukan plastik', C: 'Menyumbat selokan', D: 'Merusak tanah' }, correct: 'A', explain: 'Tepat! Mengurangi plastik sekali pakai membantu menjaga lingkungan.' }
+          ],
+          matematika: [
+            { topic: 'Bilangan Cacah Besar', q: 'Nilai angka 7 pada bilangan 4.725 adalah...', options: { A: '700', B: '70', C: '7.000', D: '7' }, correct: 'A', explain: 'Benar! Angka 7 berada pada tempat ratusan sehingga nilainya 700.' },
+            { topic: 'Pecahan Senilai', q: 'Pecahan yang senilai dengan 1/2 adalah...', options: { A: '2/4', B: '2/3', C: '1/4', D: '3/5' }, correct: 'A', explain: 'Tepat! 1/2 = 2/4 karena pembilang dan penyebut dikalikan 2.' },
+            { topic: 'Penjumlahan Pecahan Berpenyebut Sama', q: '2/7 + 3/7 = ...', options: { A: '5/7', B: '5/14', C: '6/7', D: '1/7' }, correct: 'A', explain: 'Benar! Penyebutnya sama (7), jadi tinggal jumlahkan pembilangnya: 2 + 3 = 5.' },
+            { topic: 'Luas Persegi Panjang', q: 'Sebuah persegi panjang berukuran panjang 8 cm dan lebar 5 cm. Luasnya adalah...', options: { A: '40 cm²', B: '26 cm²', C: '13 cm²', D: '80 cm²' }, correct: 'A', explain: 'Tepat! Luas persegi panjang = panjang × lebar = 8 × 5 = 40 cm².' },
+            { topic: 'Keliling Segitiga', q: 'Sebuah segitiga memiliki panjang sisi 6 cm, 8 cm, dan 10 cm. Kelilingnya adalah...', options: { A: '24 cm', B: '48 cm', C: '18 cm', D: '14 cm' }, correct: 'A', explain: 'Benar! Keliling segitiga = 6 + 8 + 10 = 24 cm.' },
+            { topic: 'Sudut', q: 'Sudut yang besarnya tepat 90° disebut sudut...', options: { A: 'Siku-siku', B: 'Lancip', C: 'Tumpul', D: 'Lurus' }, correct: 'A', explain: 'Tepat! Sudut siku-siku berukuran tepat 90 derajat.' },
+            { topic: 'Perkalian Bilangan', q: '24 × 5 = ...', options: { A: '120', B: '100', C: '140', D: '90' }, correct: 'A', explain: 'Benar! 24 × 5 = 120.' },
+            { topic: 'Pembagian Bersisa / Habis', q: '84 : 4 = ...', options: { A: '21', B: '22', C: '24', D: '18' }, correct: 'A', explain: 'Tepat! 84 dibagi 4 sama dengan 21.' }
+          ],
+          bahasa_indonesia: [
+            { topic: 'Kalimat Transitif & Intransitif', q: 'Kalimat berikut yang memiliki objek (kalimat transitif) adalah...', options: { A: 'Budi membaca buku cerita', B: 'Adik menangis tersedu', C: 'Burung terbang tinggi', D: 'Kakak tidur nyenyak' }, correct: 'A', explain: 'Benar! "Buku cerita" berfungsi sebagai objek yang dikenai tindakan membaca.' },
+            { topic: 'Makna Kiasan / Ungkapan', q: 'Ungkapan "ringan tangan" berarti...', options: { A: 'Suka menolong dan membantu pekerjaan', B: 'Tangannya tidak ada beratnya', C: 'Selalu memegang kapas', D: 'Malas bekerja' }, correct: 'A', explain: 'Tepat! Ringan tangan adalah ungkapan untuk orang yang gemar membantu.' },
+            { topic: 'Teks Wawancara', q: 'Pertanyaan yang baik saat mewawancarai petani sayur adalah...', options: { A: 'Bagaimana cara merawat tanaman agar terhindar dari hama?', B: 'Mengapa kamu tidak bisa terbang?', C: 'Berapa umur matahari?', D: 'Kapan laut menjadi kering?' }, correct: 'A', explain: 'Benar! Pertanyaan relevan menggali informasi sesuai bidang narasumber.' },
+            { topic: 'Gagasan Pendukung', q: 'Kalimat penjelas atau gagasan pendukung berfungsi untuk...', options: { A: 'Menjelaskan atau memperjelas gagasan pokok', B: 'Mengganti judul buku', C: 'Menghapus kalimat utama', D: 'Menjadi tanda baca' }, correct: 'A', explain: 'Tepat! Gagasan pendukung merinci atau memberi contoh dari gagasan pokok.' },
+            { topic: 'Ejaan Kata Depan', q: 'Penulisan kata depan "di" yang menunjukkan tempat pada kalimat berikut yang tepat adalah...', options: { A: 'Di halaman sekolah ada pohon mangga', B: 'Dihalaman sekolah ada pohon mangga', C: 'Diambil buku itu oleh Rani', D: 'Ditulis rapi oleh guru' }, correct: 'A', explain: 'Benar! "Di" sebagai kata depan tempat ditulis terpisah (di halaman).' },
+            { topic: 'Membaca Grafik / Tabel', q: 'Membaca tabel data panen membantu kita mengetahui...', options: { A: 'Perbandingan jumlah hasil panen secara cepat dan jelas', B: 'Rasa masakan tanpa mencicipi', C: 'Warna cat rumah', D: 'Suara hewan' }, correct: 'A', explain: 'Tepat! Tabel menyajikan data terstruktur agar mudah dibaca.' }
+          ],
+          pancasila: [
+            { topic: 'Makna Sila Kedua', q: 'Memperlakukan setiap orang dengan adil dan beradab sesuai dengan sila...', options: { A: 'Kedua', B: 'Pertama', C: 'Ketiga', D: 'Kelima' }, correct: 'A', explain: 'Benar! Sila kedua berbunyi Kemanusiaan yang adil dan beradab.' },
+            { topic: 'Hak Anak', q: 'Setiap anak berhak memperoleh pendidikan dan waktu bermain yang aman di...', options: { A: 'Lingkungan keluarga, sekolah, dan masyarakat', B: 'Tempat berbahaya', C: 'Jam belajar yang dilarang', D: 'Area terlarang saja' }, correct: 'A', explain: 'Tepat! Hak anak dilindungi di rumah, sekolah, dan masyarakat.' },
+            { topic: 'Kewajiban Warga Sekolah', q: 'Menjaga fasilitas sekolah seperti meja, kursi, dan buku perpustakaan adalah...', options: { A: 'Kewajiban seluruh warga sekolah', B: 'Tugas kepala sekolah sendirian', C: 'Pilihan yang boleh diabaikan', D: 'Hak untuk merusak' }, correct: 'A', explain: 'Benar! Merawat fasilitas bersama menjaga kenyamanan belajar.' },
+            { topic: 'Keberagaman Budaya', q: 'Sikap yang tepat menghadapi perbedaan suku dan budaya teman adalah...', options: { A: 'Menghormati dan saling mengenal budayanya', B: 'Merasa budaya sendiri paling tinggi', C: 'Menjauhi teman berbeda suku', D: 'Menghina tradisi daerah lain' }, correct: 'A', explain: 'Tepat! Sikap saling menghargai memperkuat kerukunan.' },
+            { topic: 'Aturan Lalu Lintas', q: 'Menyeberang jalan sebaiknya menggunakan zebra cross atau jembatan penyeberangan agar...', options: { A: 'Lebih aman bagi pejalan kaki', B: 'Kendaraan melaju lebih kencang', C: 'Rambu lalu lintas diabaikan', D: 'Jalan menjadi macet total' }, correct: 'A', explain: 'Benar! Zebra cross dirancang untuk keselamatan penyeberang jalan.' },
+            { topic: 'Tanggung Jawab', q: 'Jika diberi tugas kelompok oleh guru, sikap bertanggung jawab ditunjukkan dengan...', options: { A: 'Menyelesaikan bagian tugas tepat waktu dan sebaik mungkin', B: 'Mengandalkan teman lain tanpa berusaha', C: 'Menyembunyikan tugas', D: 'Menolak diskusi' }, correct: 'A', explain: 'Tepat! Tanggung jawab berarti melaksanakan tugas dengan sungguh-sungguh.' }
+          ],
+          seni_budaya: [
+            { topic: 'Proporsi & Perspektif', q: 'Dalam menggambar pemandangan, benda yang letaknya lebih jauh biasanya digambar...', options: { A: 'Lebih kecil dan agak ke atas pada bidang gambar', B: 'Lebih besar dari benda di depan', C: 'Sangat buram tanpa bentuk', D: 'Terbalik' }, correct: 'A', explain: 'Benar! Semakin jauh jarak pandang, ukuran tampak semakin mengecil.' },
+            { topic: 'Tangga Nada', q: 'Urutan tangga nada diatonis mayor diawali dengan nada...', options: { A: 'Do (1)', B: 'Sol (5)', C: 'La (6)', D: 'Si (7)' }, correct: 'A', explain: 'Tepat! Tangga nada mayor dimulai dari do (1) hingga do tinggi (1\').' },
+            { topic: 'Anyaman', q: 'Pola silang-menyilang pada anyaman berfungsi untuk...', options: { A: 'Mengikat dan menguatkan jalinan bahan', B: 'Membuat bahan mudah robek', C: 'Menghilangkan warna', D: 'Mencairkan plastik' }, correct: 'A', explain: 'Tepat! Anyaman saling mengunci sehingga kuat dan rapi.' },
+            { topic: 'Gerak Tari Daerah', q: 'Keselarasan antara gerak tubuh dan iringan musik dalam menari disebut...', options: { A: 'Wirama', B: 'Timbangan', C: 'Penggaris', D: 'Kamus' }, correct: 'A', explain: 'Benar! Wirama adalah keserasian gerak dengan irama/musik.' },
+            { topic: 'Warna Sekunder', q: 'Warna merah dicampur kuning menghasilkan warna...', options: { A: 'Jingga (oranye)', B: 'Hijau', C: 'Biru', D: 'Hitam' }, correct: 'A', explain: 'Tepat! Merah + kuning = jingga.' },
+            { topic: 'Apresiasi Karya', q: 'Saat memberi komentar pada karya teman, sebaiknya disampaikan dengan...', options: { A: 'Bahasa yang sopan, membangun, dan menghargai usaha', B: 'Ejekan keras di depan kelas', C: 'Merobek gambarnya', D: 'Mengabaikan sepenuhnya' }, correct: 'A', explain: 'Benar! Apresiasi yang santun mendorong semangat berkarya.' }
+          ],
+          pjok: [
+            { topic: 'Kebugaran Jasmani', q: 'Latihan lari pelan dalam jarak tertentu melatih...', options: { A: 'Daya tahan jantung dan paru-paru', B: 'Warna kulit', C: 'Panjang kuku', D: 'Kejernihan kaca' }, correct: 'A', explain: 'Benar! Aktivitas aerobik ringan melatih daya tahan tubuh.' },
+            { topic: 'Gerak Manipulatif', q: 'Melempar, menangkap, dan memukul bola termasuk gerak...', options: { A: 'Manipulatif (menggunakan objek/alat)', B: 'Diam tanpa gerak', C: 'Tidur telentang', D: 'Membaca buku' }, correct: 'A', explain: 'Tepat! Gerak manipulatif melibatkan penguasaan benda seperti bola atau raket.' },
+            { topic: 'Senam Lantai Dasar', q: 'Sikap kapal terbang dengan satu kaki tumpu melatih...', options: { A: 'Keseimbangan dan kekuatan otot tungkai', B: 'Kemampuan bernyanyi', C: 'Kecepatan mengetik', D: 'Daya ingat peta' }, correct: 'A', explain: 'Tepat! Gerakan ini melatih keseimbangan dan otot kaki.' },
+            { topic: 'Pertolongan Ringan', q: 'Jika teman mengalami lecet ringan saat jatuh, langkah awal yang tepat adalah...', options: { A: 'Membersihkan luka dengan air bersih dan melaporkannya ke guru/UKS', B: 'Menutupnya dengan tanah kotor', C: 'Membiarkannya berdarah tanpa diperiksa', D: 'Menekannya dengan benda keras' }, correct: 'A', explain: 'Tepat! Kebersihan luka penting untuk mencegah infeksi.' },
+            { topic: 'Pola Hidup Sehat', q: 'Sarapan bergizi sebelum ke sekolah membantu kita untuk...', options: { A: 'Lebih fokus dan bertenaga saat belajar', B: 'Menjadi mengantuk berat', C: 'Tidak perlu minum air', D: 'Melewatkan jam istirahat' }, correct: 'A', explain: 'Benar! Sarapan menyediakan energi awal untuk otak dan tubuh.' },
+            { topic: 'Aturan Permainan Kasti', q: 'Dalam permainan kasti, pemain harus berlari menuju tiang hinggap sesuai...', options: { A: 'Aturan dan jalur yang ditentukan', B: 'Arah sembarang ke luar lapangan', C: 'Keinginan sendiri melanggar garis', D: 'Menghindari semua aturan' }, correct: 'A', explain: 'Tepat! Mematuhi aturan membuat permainan tertib dan adil.' }
+          ],
+          muatan_lokal: [
+            { topic: 'Kearifan Lingkungan', q: 'Sistem pengairan sawah secara bergiliran dan adil di masyarakat mencerminkan...', options: { A: 'Kepedulian dan keadilan bersama dalam mengelola air', B: 'Perebutan air tanpa aturan', C: 'Pemborosan air bersih', D: 'Pengabaian petani lain' }, correct: 'A', explain: 'Benar! Pengelolaan air yang adil mendukung hasil panen bersama.' },
+            { topic: 'Pantun & Sastra Lisan', q: 'Pantun bersajak a-b-a-b terdiri atas sampiran dan...', options: { A: 'Isi', B: 'Daftar harga', C: 'Tabel nilai', D: 'Peta jalan' }, correct: 'A', explain: 'Tepat! Pantun memiliki bagian sampiran dan isi.' },
+            { topic: 'Busana Daerah', q: 'Pakaian adat daerah biasanya dikenakan pada acara khusus seperti...', options: { A: 'Upacara adat, pernikahan, atau perayaan hari besar', B: 'Membersihkan selokan berlumpur', C: 'Tidur malam', D: 'Mencuci piring berminyak' }, correct: 'A', explain: 'Benar! Busana adat dipakai pada momen istimewa untuk menjaga tradisi.' },
+            { topic: 'Tanaman Obat / TOGA', q: 'Jahe, kunyit, dan temulawak sering ditanam di halaman rumah sebagai...', options: { A: 'Tanaman obat keluarga (TOGA)', B: 'Bahan bakar kendaraan', C: 'Paku bangunan', D: 'Kaca spion' }, correct: 'A', explain: 'Tepat! TOGA mudah dibudidayakan di pekarangan rumah.' },
+            { topic: 'Sikap Santun Lokal', q: 'Berjalan membungkuk sopan saat lewat di depan orang yang sedang duduk adalah wujud...', options: { A: 'Rasa hormat dan santun', B: 'Kelemahan fisik', C: 'Kesalahan besar', D: 'Ketakutan' }, correct: 'A', explain: 'Benar! Sikap tersebut menunjukkan rasa hormat kepada orang lain.' },
+            { topic: 'Pelestarian Lingkungan Lokal', q: 'Menjaga hutan kota dan sumber mata air desa sangat penting karena...', options: { A: 'Menyediakan udara bersih dan cadangan air bagi generasi mendatang', B: 'Membuat tanah tandus', C: 'Mengurangi oksigen', D: 'Menimbulkan banjir' }, correct: 'A', explain: 'Tepat! Kelestarian alam harus dijaga secara berkelanjutan.' }
+          ]
+        };
+
+        // ---------- KELAS 5 ----------
+        bank[5] = {
+          ipas: [
+            { topic: 'Sistem Pernapasan', q: 'Proses masuknya udara kaya oksigen ke dalam paru-paru disebut...', options: { A: 'Inspirasi (menghirup udara)', B: 'Ekspirasi (mengembuskan udara)', C: 'Pencernaan', D: 'Peredaran darah' }, correct: 'A', explain: 'Benar! Saat inspirasi, udara masuk ke saluran pernapasan menuju paru-paru.' },
+            { topic: 'Sistem Pencernaan', q: 'Penyerapan sari-sari makanan ke dalam darah terutama terjadi di...', options: { A: 'Usus halus', B: 'Kerongkongan', C: 'Mulut', D: 'Gigi seri' }, correct: 'A', explain: 'Tepat! Usus halus menyerap zat gizi hasil pencernaan untuk diedarkan ke seluruh tubuh.' },
+            { topic: 'Rantai Makanan', q: 'Dalam rantai makanan: Rumput → Rusa → Harimau, peran rusa adalah sebagai...', options: { A: 'Konsumen tingkat I (herbivor)', B: 'Produsen', C: 'Pengurai (dekomposer)', D: 'Sumber cahaya matahari' }, correct: 'A', explain: 'Benar! Rusa memakan rumput (produsen) sehingga berperan sebagai konsumen tingkat I.' },
+            { topic: 'Kalor & Perpindahan Panas', q: 'Perpindahan panas melalui zat perantara tanpa disertai perpindahan bagian zatnya disebut...', options: { A: 'Konduksi', B: 'Konveksi', C: 'Radiasi', D: 'Evaporasi' }, correct: 'A', explain: 'Tepat! Konduksi terjadi pada benda padat seperti sendok logam.' },
+            { topic: 'Konveksi & Radiasi', q: 'Panas matahari sampai ke Bumi melalui ruang hampa udara secara...', options: { A: 'Radiasi', B: 'Konduksi', C: 'Konveksi', D: 'Filtrasi' }, correct: 'A', explain: 'Benar! Radiasi merambat tanpa memerlukan zat perantara.' },
+            { topic: 'Siklus Air', q: 'Awan yang semakin berat karena banyak titik-titik air akhirnya akan jatuh ke Bumi sebagai...', options: { A: 'Presipitasi (hujan)', B: 'Kondensasi saja', C: 'Sublimasi', D: 'Fotosintesis' }, correct: 'A', explain: 'Tepat! Titik air yang turun ke permukaan Bumi disebut hujan/presipitasi.' },
+            { topic: 'Keseimbangan Ekosistem', q: 'Jika populasi ular sawah menurun drastis akibat perburuan, dampak yang mungkin terjadi adalah...', options: { A: 'Populasi tikus berpotensi meningkat dan merusak tanaman padi', B: 'Padi langsung tumbuh tanpa air', C: 'Katak berubah menjadi burung', D: 'Tanah menjadi logam' }, correct: 'A', explain: 'Benar! Ular membantu mengendalikan populasi tikus di sawah.' },
+            { topic: 'Penghematan Energi', q: 'Mematikan lampu dan perangkat elektronik saat tidak digunakan termasuk upaya...', options: { A: 'Konservasi / penghematan energi', B: 'Pemborosan daya', C: 'Pencemaran suara', D: 'Penebangan liar' }, correct: 'A', explain: 'Tepat! Menghemat energi membantu menjaga ketersediaan sumber daya.' }
+          ],
+          matematika: [
+            { topic: 'Penjumlahan Pecahan Beda Penyebut', q: '1/2 + 1/4 = ...', options: { A: '3/4', B: '2/6', C: '1/6', D: '2/4' }, correct: 'A', explain: 'Benar! 1/2 = 2/4, lalu 2/4 + 1/4 = 3/4.' },
+            { topic: 'Pengurangan Pecahan', q: '3/4 - 1/2 = ...', options: { A: '1/4', B: '2/2', C: '1/2', D: '2/4' }, correct: 'A', explain: 'Tepat! 1/2 = 2/4, sehingga 3/4 - 2/4 = 1/4.' },
+            { topic: 'Perkalian Pecahan', q: '1/2 × 6 = ...', options: { A: '3', B: '12', C: '2', D: '4' }, correct: 'A', explain: 'Benar! Setengah dari 6 adalah 3.' },
+            { topic: 'Desimal', q: '0,5 + 0,25 = ...', options: { A: '0,75', B: '0,30', C: '0,80', D: '0,55' }, correct: 'A', explain: 'Tepat! 0,50 + 0,25 = 0,75.' },
+            { topic: 'Kecepatan & Jarak', q: 'Sebuah sepeda melaju dengan kecepatan rata-rata 15 km/jam selama 2 jam. Jarak yang ditempuh adalah...', options: { A: '30 km', B: '17 km', C: '7,5 km', D: '45 km' }, correct: 'A', explain: 'Benar! Jarak = kecepatan × waktu = 15 × 2 = 30 km.' },
+            { topic: 'Volume Kubus', q: 'Sebuah kubus memiliki panjang rusuk 4 cm. Volumenya adalah...', options: { A: '64 cm³', B: '16 cm³', C: '12 cm³', D: '48 cm³' }, correct: 'A', explain: 'Tepat! Volume kubus = rusuk × rusuk × rusuk = 4 × 4 × 4 = 64 cm³.' },
+            { topic: 'Volume Balok', q: 'Balok berukuran panjang 10 cm, lebar 3 cm, dan tinggi 2 cm memiliki volume...', options: { A: '60 cm³', B: '15 cm³', C: '30 cm³', D: '20 cm³' }, correct: 'A', explain: 'Benar! Volume balok = p × l × t = 10 × 3 × 2 = 60 cm³.' },
+            { topic: 'Persen Sederhana', q: '25% dari 200 adalah...', options: { A: '50', B: '25', C: '75', D: '100' }, correct: 'A', explain: 'Tepat! 25% = 1/4, dan 1/4 dari 200 adalah 50.' }
+          ],
+          bahasa_indonesia: [
+            { topic: 'Teks Eksplanasi', q: 'Teks eksplanasi bertujuan menjelaskan...', options: { A: 'Proses terjadinya suatu peristiwa alam atau sosial secara runtut', B: 'Cara membuat kue bolu saja', C: 'Jadwal siaran televisi', D: 'Daftar belanja bulanan' }, correct: 'A', explain: 'Benar! Teks eksplanasi menjelaskan sebab-akibat dan proses terjadinya fenomena.' },
+            { topic: 'Kalimat Efektif', q: 'Kalimat yang efektif dan tidak boros kata adalah...', options: { A: 'Para siswa berdiskusi di perpustakaan', B: 'Para siswa-siswi semua berdiskusi ramai-ramai', C: 'Sangat amat indah sekali bunga itu', D: 'Agar supaya kita lulus ujian' }, correct: 'A', explain: 'Tepat! "Para siswa" sudah bermakna jamak sehingga tidak perlu digandakan lagi.' },
+            { topic: 'Iklan Layanan Masyarakat', q: 'Kalimat "Buanglah sampah pada tempatnya, demi lingkungan sehat" merupakan contoh...', options: { A: 'Ajakan menjaga kebersihan lingkungan', B: 'Pengumuman lelang barang', C: 'Rumus matematika', D: 'Prakiraan cuaca' }, correct: 'A', explain: 'Benar! Kalimat persuasif tersebut mengajak masyarakat peduli kebersihan.' },
+            { topic: 'Unsur Cerita', q: 'Latar waktu dan tempat dalam cerita menunjukkan...', options: { A: 'Kapan dan di mana peristiwa cerita berlangsung', B: 'Siapa penulis penerbitnya', C: 'Jumlah halaman buku', D: 'Harga jual cerita' }, correct: 'A', explain: 'Tepat! Latar menggambarkan waktu dan lokasi kejadian.' },
+            { topic: 'Ringkasan Teks', q: 'Langkah pertama membuat ringkasan bacaan yang baik adalah...', options: { A: 'Membaca teks secara keseluruhan dan mencatat ide pokok tiap paragraf', B: 'Menyalin seluruh teks kata demi kata', C: 'Menghapus paragraf pertama tanpa membaca', D: 'Menebak isi tanpa membuka teks' }, correct: 'A', explain: 'Benar! Ringkasan menyaring gagasan utama secara padat dan jelas.' },
+            { topic: 'Kata Baku', q: 'Penulisan kata baku yang tepat adalah...', options: { A: 'Aktif', B: 'Aktip', C: 'Praktek', D: 'Ijin' }, correct: 'A', explain: 'Tepat! Kata baku sesuai KBBI antara lain aktif, praktik, dan izin.' }
+          ],
+          pancasila: [
+            { topic: 'Nilai-Nilai Pancasila', q: 'Mengutamakan kepentingan bersama di atas kepentingan pribadi saat berdiskusi mencerminkan...', options: { A: 'Sikap kekeluargaan dan gotong royong', B: 'Sikap mementingkan diri sendiri', C: 'Sikap memaksakan kehendak', D: 'Sikap acuh tak acuh' }, correct: 'A', explain: 'Benar! Mendahulukan kepentingan bersama memperkuat kerukunan.' },
+            { topic: 'Keberagaman Ekonomi', q: 'Menghargai berbagai jenis pekerjaan warga seperti petani, pedagang, guru, dan nelayan menunjukkan...', options: { A: 'Sikap saling menghargai peran setiap profesi', B: 'Meremehkan pekerjaan tertentu', C: 'Membandingkan status secara tidak adil', D: 'Menolak bekerja sama' }, correct: 'A', explain: 'Tepat! Setiap pekerjaan memiliki peran penting bagi kehidupan bersama.' },
+            { topic: 'Hak & Kewajiban Warga Negara', q: 'Membayar pajak dan mematuhi peraturan lalu lintas merupakan contoh...', options: { A: 'Kewajiban warga negara', B: 'Hak untuk melanggar aturan', C: 'Larangan berpendapat', D: 'Keistimewaan tanpa tanggung jawab' }, correct: 'A', explain: 'Benar! Warga negara memiliki hak sekaligus kewajiban.' },
+            { topic: 'Persatuan dalam Perbedaan', q: 'Menjaga kerukunan antarwarga meski berbeda latar belakang budaya membantu terciptanya...', options: { A: 'Lingkungan yang aman, damai, dan harmonis', B: 'Konflik berkepanjangan', C: 'Perpecahan kelompok', D: 'Ketidaknyamanan bersama' }, correct: 'A', explain: 'Tepat! Persatuan melahirkan kedamaian.' },
+            { topic: 'Musyawarah Kelas', q: 'Jika terjadi perbedaan pendapat saat rapat kelas, cara terbaik menyelesaikannya adalah...', options: { A: 'Berdiskusi dengan santun untuk mencari mufakat', B: 'Saling berteriak', C: 'Memutuskan sepihak tanpa mendengar alasan', D: 'Membubarkan diri sambil marah' }, correct: 'A', explain: 'Benar! Musyawarah mengedepankan dialog yang menghargai pendapat.' },
+            { topic: 'Cinta Produk Dalam Negeri', q: 'Bangga memakai produk buatan dalam negeri yang berkualitas mendukung...', options: { A: 'Kemajuan ekonomi dan perajin lokal', B: 'Penurunan kreativitas lokal', C: 'Pemborosan anggaran', D: 'Ketergantungan penuh pada impor' }, correct: 'A', explain: 'Tepat! Mengapresiasi produk lokal membantu usaha masyarakat sekitar.' }
+          ],
+          seni_budaya: [
+            { topic: 'Gambar Cerita', q: 'Gambar cerita atau ilustrasi berfungsi untuk...', options: { A: 'Memperjelas alur dan suasana isi cerita', B: 'Mengganti seluruh tulisan menjadi angka', C: 'Menambah berat buku secara acak', D: 'Menyembunyikan tokoh' }, correct: 'A', explain: 'Benar! Ilustrasi membantu pembaca membayangkan peristiwa dalam cerita.' },
+            { topic: 'Tangga Nada Pentatonis', q: 'Tangga nada pentatonis pada gamelan terdiri dari lima nada pokok, seperti...', options: { A: 'Slendro dan pelog', B: 'Do-re-mi-fa-sol-la-si-do', C: 'Mayor dan minor modern', D: 'Kromatik 12 nada' }, correct: 'A', explain: 'Tepat! Laras slendro dan pelog merupakan ciri khas tangga nada tradisional.' },
+            { topic: 'Pola Lantai Tari', q: 'Formasi penari membentuk garis lurus, lingkaran, atau diagonal disebut...', options: { A: 'Pola lantai', B: 'Papan skor', C: 'Skala peta', D: 'Rumus luas' }, correct: 'A', explain: 'Benar! Pola lantai mengatur posisi dan pergerakan penari di panggung.' },
+            { topic: 'Seni Kriya', q: 'Pembuatan ukiran kayu atau gerabah tanah liat termasuk cabang seni...', options: { A: 'Kriya (kerajinan tangan)', B: 'Olahraga lari', C: 'Pengukuran cuaca', D: 'Akuntansi' }, correct: 'A', explain: 'Tepat! Seni kriya memadukan keterampilan tangan dan nilai keindahan.' },
+            { topic: 'Harmoni Warna', q: 'Warna komplementer adalah pasangan warna yang saling berseberangan pada lingkaran warna, seperti...', options: { A: 'Merah dan hijau', B: 'Putih dan abu-abu', C: 'Cokelat dan hitam', D: 'Krem dan putih' }, correct: 'A', explain: 'Benar! Merah dan hijau menciptakan kontras yang hidup bila dipadukan tepat.' },
+            { topic: 'Pameran Kelas', q: 'Menata karya seni teman di pameran kelas dengan rapi menunjukkan...', options: { A: 'Sikap menghargai karya dan kerja sama tim', B: 'Keacuhan terhadap hasil karya', C: 'Ketidaktertiban', D: 'Sikap memilih kasih' }, correct: 'A', explain: 'Benar! Penataan yang rapi membuat karya lebih mudah diapresiasi.' }
+          ],
+          pjok: [
+            { topic: 'Kombinasi Gerak Dasar', q: 'Menggiring bola sambil berlari dan mengoper ke teman melatih...', options: { A: 'Kombinasi gerak lokomotor dan manipulatif', B: 'Keterampilan melukis', C: 'Kemampuan berhitung cepat', D: 'Daya ingat sejarah' }, correct: 'A', explain: 'Benar! Berlari (lokomotor) dipadukan dengan mengontrol bola (manipulatif).' },
+            { topic: 'Kebugaran Jasmani', q: 'Latihan push-up atau sit-up dengan teknik benar terutama melatih...', options: { A: 'Kekuatan otot', B: 'Warna mata', C: 'Panjang rambut', D: 'Tinggi bangunan' }, correct: 'A', explain: 'Tepat! Latihan beban tubuh melatih kekuatan dan daya tahan otot.' },
+            { topic: 'Kesehatan Alat Reproduksi & Diri', q: 'Menjaga kebersihan pakaian dalam dan tubuh setiap hari bertujuan untuk...', options: { A: 'Mencegah iritasi dan infeksi kulit', B: 'Membuat tubuh kedinginan terus', C: 'Mengurangi waktu mandi', D: 'Menghindari air bersih' }, correct: 'A', explain: 'Benar! Kebersihan diri menjaga kesehatan kulit dan kenyamanan.' },
+            { topic: 'Permainan Bola Kecil', q: 'Memukul bola dengan pemukul kayu pada permainan rounders/kasti membutuhkan...', options: { A: 'Ketepatan pandangan arah bola dan ayunan', B: 'Menutup mata saat memukul', C: 'Melempar pemukul ke arah penonton', D: 'Mengabaikan posisi teman' }, correct: 'A', explain: 'Tepat! Fokus pada arah bola membantu memukul dengan tepat dan aman.' },
+            { topic: 'Pencegahan Cedera', q: 'Mengapa gerakan pemanasan dan pendinginan tidak boleh dilewatkan saat olahraga?', options: { A: 'Untuk mempersiapkan otot saat mulai dan menurunkannya kembali setelah selesai', B: 'Agar waktu olahraga menjadi lebih singkat tanpa latihan', C: 'Karena tidak ada aturan lain', D: 'Supaya cepat lelah' }, correct: 'A', explain: 'Benar! Keduanya menjaga keamanan dan kenyamanan tubuh.' },
+            { topic: 'Fair Play', q: 'Memuji permainan bagus lawan setelah pertandingan berakhir menunjukkan sikap...', options: { A: 'Sportif dan saling menghargai', B: 'Sombong berlebihan', C: 'Dendam', D: 'Tidak peduli' }, correct: 'A', explain: 'Tepat! Sikap sportif menumbuhkan persahabatan.' }
+          ],
+          muatan_lokal: [
+            { topic: 'Ekosistem & Kearifan Lokal', q: 'Larangan menebang pohon di kawasan mata air adat bertujuan untuk...', options: { A: 'Menjaga sumber air tetap bersih dan lestari', B: 'Menghambat pertumbuhan pohon', C: 'Menambah longsor', D: 'Mengeringkan sungai' }, correct: 'A', explain: 'Benar! Aturan adat yang selaras dengan kelestarian menjaga sumber kehidupan.' },
+            { topic: 'Kesenian Daerah', q: 'Pertunjukan musik, tari, atau teater daerah sering mengangkat kisah tentang...', options: { A: 'Nilai moral, sejarah lokal, dan kehidupan masyarakat', B: 'Kode sandi rahasia bank', C: 'Daftar suku cadang', D: 'Jadwal pelajaran sekolah' }, correct: 'A', explain: 'Tepat! Kesenian daerah menyimpan pesan budaya dan nilai kehidupan.' },
+            { topic: 'Kuliner & Bahan Lokal', q: 'Mengolah hasil kebun lokal menjadi makanan sehat bergizi membantu...', options: { A: 'Memperkuat ketahanan pangan keluarga', B: 'Membuang bahan makanan', C: 'Menambah sampah kemasan', D: 'Menurunkan gizi' }, correct: 'A', explain: 'Benar! Pemanfaatan pangan lokal mendukung kemandirian gizi.' },
+            { topic: 'Bahasa & Ungkapan Daerah', q: 'Pepatah atau peribahasa daerah biasanya memuat nasihat tentang...', options: { A: 'Kebijaksanaan hidup, kerja keras, dan tata krama', B: 'Cara merusak lingkungan', C: 'Sikap tidak jujur', D: 'Kemalasan' }, correct: 'A', explain: 'Benar! Peribahasa menjadi pedoman bersikap bijak.' },
+            { topic: 'Pelestarian Situs / Tradisi', q: 'Mengunjungi situs budaya atau museum daerah dengan tertib menunjukkan...', options: { A: 'Rasa hormat terhadap warisan sejarah dan budaya', B: 'Sikap merusak benda koleksi', C: 'Membuat kegaduhan', D: 'Mengabaikan petunjuk petugas' }, correct: 'A', explain: 'Tepat! Menjaga ketertiban di tempat budaya adalah bentuk penghormatan.' },
+            { topic: 'Gotong Royong Masa Kini', q: 'Kerja bakti membersihkan lingkungan dan menanam pohon bersama warga menunjukkan...', options: { A: 'Semangat persatuan dan kepedulian sosial', B: 'Sikap individualis', C: 'Ketidakpedulian', D: 'Pertentangan' }, correct: 'A', explain: 'Benar! Gotong royong merawat hubungan sosial sekaligus lingkungan.' }
+          ]
+        };
+
+        // ---------- KELAS 6 (IPAS MEMUAT SET 15 SOAL BERJENJANG C1–C5) ----------
+        bank[6] = {
+          ipas: IPAS_CLASS_6_QUESTIONS,
+          matematika: [
+            { topic: 'Bilangan Bulat', q: 'Suhu di puncak pegunungan -3°C, lalu naik 5°C pada siang hari. Suhu sekarang adalah...', options: { A: '2°C', B: '-8°C', C: '-2°C', D: '8°C' }, correct: 'A', explain: 'Benar! -3 + 5 = 2°C.' },
+            { topic: 'Operasi Hitung Campuran', q: '12 + 8 × 3 = ...', options: { A: '36', B: '60', C: '23', D: '44' }, correct: 'A', explain: 'Tepat! Perkalian dikerjakan lebih dulu: 8 × 3 = 24, lalu 12 + 24 = 36.' },
+            { topic: 'Perkalian & Pembagian Pecahan', q: '3/4 × 2/3 = ...', options: { A: '1/2', B: '5/7', C: '6/12', D: '3/2' }, correct: 'A', explain: 'Benar! (3 × 2) / (4 × 3) = 6/12 = 1/2.' },
+            { topic: 'Desimal & Persen', q: '0,4 diubah menjadi bentuk persen adalah...', options: { A: '40%', B: '4%', C: '0,4%', D: '400%' }, correct: 'A', explain: 'Tepat! 0,4 = 40/100 = 40%.' },
+            { topic: 'Lingkaran', q: 'Sebuah lingkaran memiliki jari-jari (r) 7 cm. Kelilingnya (π = 22/7) adalah...', options: { A: '44 cm', B: '22 cm', C: '154 cm', D: '14 cm' }, correct: 'A', explain: 'Benar! Keliling = 2 × π × r = 2 × (22/7) × 7 = 44 cm.' },
+            { topic: 'Luas Lingkaran', q: 'Lingkaran berjari-jari 7 cm memiliki luas (π = 22/7) sebesar...', options: { A: '154 cm²', B: '44 cm²', C: '49 cm²', D: '77 cm²' }, correct: 'A', explain: 'Tepat! Luas = π × r² = (22/7) × 7 × 7 = 154 cm².' },
+            { topic: 'Perbandingan', q: 'Perbandingan usia kakak dan adik adalah 5 : 3. Jika usia adik 12 tahun, usia kakak adalah...', options: { A: '20 tahun', B: '15 tahun', C: '18 tahun', D: '24 tahun' }, correct: 'A', explain: 'Benar! 3 bagian = 12 tahun → 1 bagian = 4 tahun → kakak (5 bagian) = 20 tahun.' },
+            { topic: 'Pengolahan Data (Rata-rata)', q: 'Nilai ulangan IPAS Rani: 80, 90, 85, dan 85. Rata-rata nilainya adalah...', options: { A: '85', B: '80', C: '90', D: '88' }, correct: 'A', explain: 'Tepat! Jumlah nilai = 340, dibagi 4 ulangan = 85.' }
+          ],
+          bahasa_indonesia: [
+            { topic: 'Teks Argumentasi', q: 'Teks argumentasi bertujuan meyakinkan pembaca melalui...', options: { A: 'Pendapat yang diperkuat fakta, data, atau alasan logis', B: 'Khayalan tanpa dasar sama sekali', C: 'Daftar belanja saja', D: 'Susunan huruf acak' }, correct: 'A', explain: 'Benar! Argumentasi yang kuat didukung bukti atau alasan yang masuk akal.' },
+            { topic: 'Makna Konotasi', q: 'Kata "buah tangan" dalam kalimat "Ayah pulang membawa buah tangan dari Bandung" berarti...', options: { A: 'Oleh-oleh', B: 'Buah yang tumbuh di lengan', C: 'Buah mangga mentah', D: 'Telapak tangan' }, correct: 'A', explain: 'Tepat! Buah tangan bermakna kiasan sebagai oleh-oleh.' },
+            { topic: 'Menyimpulkan Isi Teks', q: 'Simpulan dari suatu bacaan dirumuskan dengan...', options: { A: 'Menyatukan gagasan utama dan informasi penting secara menyeluruh', B: 'Mengambil satu kata tanpa memahami isi', C: 'Menambah fakta yang bertentangan dengan teks', D: 'Menyalin kalimat terakhir saja' }, correct: 'A', explain: 'Benar! Simpulan merangkum inti keseluruhan teks.' },
+            { topic: 'Pidato Persuasif', q: 'Bagian pembuka pidato yang baik biasanya berisi...', options: { A: 'Salam pembuka, sapaan hormat, dan pengantar topik', B: 'Penutup dan ucapan terima kasih saja', C: 'Daftar nilai rapor', D: 'Kalimat tidak selesai' }, correct: 'A', explain: 'Tepat! Pembuka menyapa audiens dan memperkenalkan tujuan pidato.' },
+            { topic: 'Formulir / Dokumen Resmi', q: 'Saat mengisi formulir pendaftaran lomba sekolah, data harus diisi dengan...', options: { A: 'Jujur, jelas, dan sesuai petunjuk', B: 'Asal-asalan', C: 'Tulisan tidak terbaca', D: 'Mengosongkan kolom wajib' }, correct: 'A', explain: 'Benar! Ketelitian mengisi formulir mencegah kesalahan data.' },
+            { topic: 'Kata Serapan & Ejaan', q: 'Penulisan kata serapan yang tepat menurut kaidah bahasa Indonesia adalah...', options: { A: 'Analisis', B: 'Analisa', C: 'Kwalitas', D: 'Systim' }, correct: 'A', explain: 'Tepat! Bentuk baku yang dianjurkan dalam KBBI adalah analisis dan kualitas.' }
+          ],
+          pancasila: [
+            { topic: 'Pancasila sebagai Dasar Negara', q: 'Pancasila dijadikan pedoman dalam kehidupan berbangsa dan bernegara karena...', options: { A: 'Memuat nilai-nilai luhur yang sesuai kepribadian bangsa Indonesia', B: 'Hanya berlaku pada satu hari saja', C: 'Menggantikan aturan sekolah', D: 'Hanya untuk golongan tertentu' }, correct: 'A', explain: 'Benar! Pancasila menjadi dasar dan arah kehidupan bernegara.' },
+            { topic: 'Musyawarah untuk Mufakat', q: 'Sila keempat Pancasila menekankan pentingnya...', options: { A: 'Kebijaksanaan dalam permusyawaratan dan perwakilan', B: 'Memaksakan kehendak mayoritas tanpa dialog', C: 'Mengabaikan pendapat orang lain', D: 'Menyelesaikan masalah dengan emosi' }, correct: 'A', explain: 'Tepat! Musyawarah mengutamakan pertimbangan matang dan kepentingan bersama.' },
+            { topic: 'Tanggung Jawab Sosial', q: 'Sebagai siswa kelas 6, menjadi kakak kelas yang memberi contoh baik di sekolah adalah wujud...', options: { A: 'Tanggung jawab dan keteladanan', B: 'Sikap ingin menang sendiri', C: 'Menguasai area bermain', D: 'Menolak membantu adik kelas' }, correct: 'A', explain: 'Benar! Keteladanan membantu menciptakan budaya sekolah yang positif.' },
+            { topic: 'Persatuan & Toleransi', q: 'Menghormati teman yang sedang beribadah sesuai keyakinannya mencerminkan...', options: { A: 'Toleransi dan kerukunan umat beragama', B: 'Sikap tertutup', C: 'Gangguan ketertiban', D: 'Ketidakpedulian' }, correct: 'A', explain: 'Tepat! Toleransi menjaga kehidupan bersama tetap damai.' },
+            { topic: 'Keadilan Sosial', q: 'Memberi kesempatan yang sama kepada semua siswa untuk ikut lomba sesuai bakat mencerminkan...', options: { A: 'Sikap adil dan tidak diskriminatif', B: 'Pilih kasih', C: 'Ketidakadilan', D: 'Menghalangi potensi teman' }, correct: 'A', explain: 'Benar! Keadilan memberi ruang tumbuh bagi setiap individu.' },
+            { topic: 'Menjaga Keutuhan NKRI', q: 'Sikap yang memperkuat keutuhan Negara Kesatuan Republik Indonesia adalah...', options: { A: 'Menjaga persatuan, menghargai keberagaman, dan menaati hukum', B: 'Menyebarkan permusuhan', C: 'Merusak fasilitas umum', D: 'Mengutamakan ego kelompok' }, correct: 'A', explain: 'Benar! Persatuan dan ketaatan aturan menjaga keutuhan bangsa.' }
+          ],
+          seni_budaya: [
+            { topic: 'Reclame / Poster', q: 'Poster ajakan hemat energi yang efektif sebaiknya memiliki...', options: { A: 'Pesan singkat jelas, gambar menarik, dan keterbacaan baik', B: 'Tulisan sangat kecil dan menumpuk tanpa jarak', C: 'Warna yang menyulitkan mata', D: 'Informasi yang membingungkan' }, correct: 'A', explain: 'Benar! Poster yang baik mudah dipahami sekilas oleh pembaca.' },
+            { topic: 'Interval Nada', q: 'Jarak antara satu nada ke nada lainnya dalam musik disebut...', options: { A: 'Interval nada', B: 'Volume air', C: 'Luas bangun', D: 'Kecepatan angin' }, correct: 'A', explain: 'Tepat! Interval menentukan jarak tinggi-rendah nada.' },
+            { topic: 'Seni Patung / Konstruksi', q: 'Dalam membuat model atau patung sederhana, langkah awal perancangan adalah...', options: { A: 'Menentukan bentuk, bahan, dan membuat sketsa rancangan', B: 'Langsung membuang bahan sebelum dibentuk', C: 'Mengabaikan keseimbangan struktur', D: 'Menumpuk bahan tanpa arah' }, correct: 'A', explain: 'Benar! Sketsa membantu merencanakan bentuk dan proporsi karya.' },
+            { topic: 'Tari Kreasi', q: 'Tari kreasi daerah menggabungkan unsur tradisi dengan...', options: { A: 'Inovasi gerak, musik, atau pola lantai yang segar', B: 'Menghilangkan seluruh unsur budaya', C: 'Aturan lalu lintas', D: 'Perhitungan angka' }, correct: 'A', explain: 'Benar! Tari kreasi tetap berakar pada budaya lokal sambil memberi sentuhan baru.' },
+            { topic: 'Komposisi Rupa', q: 'Keseimbangan (balance) dalam tata letak karya seni rupa membuat tampilan tampak...', options: { A: 'Harmonis dan tidak berat sebelah', B: 'Berantakan', C: 'Kosong tanpa arah', D: 'Sulit dilihat' }, correct: 'A', explain: 'Benar! Keseimbangan membuat komposisi visual terasa nyaman dipandang.' },
+            { topic: 'Menghargai Karya', q: 'Mengapresiasi pameran seni teman kelas dengan sikap terbuka menunjukkan...', options: { A: 'Kedewasaan sikap dan penghargaan terhadap kreativitas', B: 'Sikap meremehkan', C: 'Ketidakpedulian', D: 'Keirian' }, correct: 'A', explain: 'Benar! Menghargai karya orang lain menumbuhkan iklim kreatif.' }
+          ],
+          pjok: [
+            { topic: 'Kebugaran Jasmani', q: 'Tes lari cepat jarak pendek terutama mengukur...', options: { A: 'Kecepatan gerak', B: 'Kelenturan sendi pinggul', C: 'Keseimbangan statis di satu titik', D: 'Kemampuan bernyanyi' }, correct: 'A', explain: 'Benar! Lari sprint melatih kecepatan dan reaksi.' },
+            { topic: 'Keterampilan Atletik', q: 'Tolakan kaki yang kuat dan ayunan lengan membantu menghasilkan...', options: { A: 'Dorongan dan jarak lompatan yang lebih baik', B: 'Gerakan berhenti mendadak', C: 'Posisi terjatuh', D: 'Keletihan berlebih' }, correct: 'A', explain: 'Tepat! Koordinasi tungkai dan lengan meningkatkan efektivitas lompatan.' },
+            { topic: 'Kesehatan & Kebersihan Diri', q: 'Menjaga kebersihan lingkungan sekitar dan menghindari genangan air membantu mencegah...', options: { A: 'Penyakit yang menular melalui lingkungan/vektor', B: 'Pertumbuhan tanaman', C: 'Udara segar', D: 'Kebugaran fisik' }, correct: 'A', explain: 'Benar! Lingkungan bersih menekan penyebaran penyakit.' },
+            { topic: 'Strategi Permainan Beregu', q: 'Dalam permainan beregu, pembagian posisi dan komunikasi antaranggota tim bertujuan...', options: { A: 'Memaksimalkan kerja sama dan pertahanan maupun serangan', B: 'Membuat tim saling bertabrakan', C: 'Melanggar aturan permainan', D: 'Mengabaikan strategi' }, correct: 'A', explain: 'Tepat! Komunikasi yang jelas membuat permainan lebih terarah.' },
+            { topic: 'Keamanan Aktivitas', q: 'Mengapa kita harus mematuhi instruksi guru olahraga saat mencoba alat atau gerakan baru?', options: { A: 'Demi keselamatan diri dan mencegah cedera', B: 'Agar tidak bisa bergerak', C: 'Karena dilarang bersemangat', D: 'Supaya cepat selesai' }, correct: 'A', explain: 'Benar! Keselamatan selalu menjadi prioritas utama.' },
+            { topic: 'Gaya Hidup Aktif', q: 'Mengurangi waktu duduk menatap layar terlalu lama dan menggantinya dengan aktivitas fisik membantu...', options: { A: 'Menjaga kesehatan mata, postur, dan kebugaran tubuh', B: 'Menurunkan kebugaran', C: 'Menambah kelelahan mata', D: 'Mengganggu tidur' }, correct: 'A', explain: 'Benar! Keseimbangan aktivitas fisik dan istirahat layar menyehatkan tubuh.' }
+          ],
+          muatan_lokal: [
+            { topic: 'Pelestarian Budaya Daerah', q: 'Salah satu tantangan melestarikan budaya daerah di era modern adalah...', options: { A: 'Kurangnya generasi muda yang mengenal dan mempraktikkannya', B: 'Terlalu banyak buku cerita', C: 'Banyaknya kegiatan gotong royong', D: 'Lingkungan yang bersih' }, correct: 'A', explain: 'Benar! Peran generasi muda sangat penting agar budaya tetap hidup.' },
+            { topic: 'Ekonomi Kreatif Lokal', q: 'Mengemas produk kerajinan daerah secara menarik dan rapi dapat membantu...', options: { A: 'Meningkatkan daya tarik dan nilai jual produk lokal', B: 'Merusak kualitas barang', C: 'Menghilangkan ciri khas', D: 'Mempersulit pengenalan' }, correct: 'A', explain: 'Tepat! Pengemasan yang baik mendukung usaha kreatif daerah.' },
+            { topic: 'Lingkungan & Kearifan', q: 'Menjaga hutan lindung dan daerah resapan air di wilayah sekitar merupakan wujud...', options: { A: 'Tanggung jawab ekologis untuk masa depan', B: 'Eksploitasi berlebihan', C: 'Pengabaian lingkungan', D: 'Pemborosan sumber daya' }, correct: 'A', explain: 'Benar! Kelestarian alam harus dijaga bersama lintas generasi.' },
+            { topic: 'Nilai Luhur Daerah', q: 'Sikap tepa selira (menenggang rasa) dalam masyarakat berarti...', options: { A: 'Menempatkan diri dan merasakan perasaan orang lain agar bersikap bijak', B: 'Bersikap masa bodoh', C: 'Memaksakan kehendak', D: 'Merendahkan orang lain' }, correct: 'A', explain: 'Tepat! Tenggang rasa menumbuhkan empati dan keharmonisan.' },
+            { topic: 'Dokumentasi Budaya', q: 'Mencatat cerita, resep, atau permainan daerah bersama keluarga merupakan cara...', options: { A: 'Mendokumentasikan warisan budaya agar tidak punah', B: 'Menghapus sejarah lokal', C: 'Membuat rahasia yang hilang', D: 'Mengabaikan tradisi' }, correct: 'A', explain: 'Benar! Dokumentasi sederhana membantu menjaga ingatan budaya.' },
+            { topic: 'Kebanggaan Daerah', q: 'Bangga terhadap budaya daerah sendiri paling tepat diwujudkan dengan...', options: { A: 'Mempelajari, merawat, dan memperkenalkannya secara positif', B: 'Mengejek budaya daerah lain', C: 'Enggan ikut kegiatan budaya', D: 'Merusak situs lokal' }, correct: 'A', explain: 'Benar! Kebanggaan yang sehat ditunjukkan melalui pelestarian nyata.' }
+          ]
+        };
+
+        return bank;
+      }
+
+      const QUESTION_BANK = buildQuestionBank();
+
+      // ==================== AUDIO LEMBUT (WEB AUDIO API) ====================
+      const AudioFX = {
+        ctx: null,
+        muted: false,
+
+        ensureCtx() {
+          if (this.muted) return null;
+          try {
+            if (!this.ctx) {
+              const Ctor = window.AudioContext || window.webkitAudioContext;
+              if (Ctor) this.ctx = new Ctor();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+              this.ctx.resume();
+            }
+            return this.ctx;
+          } catch (err) {
+            return null;
+          }
+        },
+
+        play(freq, dur, delay = 0, type = 'sine', vol = 0.085) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          try {
+            const t0 = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t0);
+
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
+          } catch (err) {
+            // Abaikan bila audio dibatasi browser
+          }
+        },
+
+        click() {
+          this.play(587.33, 0.06, 0, 'sine', 0.06);
+        },
+
+        correct() {
+          this.play(523.25, 0.14, 0, 'triangle', 0.1);
+          this.play(659.25, 0.15, 0.08, 'triangle', 0.1);
+          this.play(783.99, 0.22, 0.16, 'sine', 0.11);
+        },
+
+        wrong() {
+          this.play(329.63, 0.15, 0, 'sine', 0.08);
+          this.play(277.18, 0.2, 0.11, 'sine', 0.08);
+        },
+
+        pause() {
+          this.play(440, 0.12, 0, 'sine', 0.07);
+          this.play(392, 0.15, 0.1, 'sine', 0.07);
+        },
+
+        complete() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.play(f, 0.2, i * 0.1, 'triangle', 0.1);
+          });
+        }
+      };
+
+      // ==================== STATE APLIKASI ====================
+      const appState = {
+        screen: 'selector', // 'selector' | 'playing' | 'paused' | 'summary'
+        selectedClass: 1,
+        selectedSubject: 'ipas',
+        mode: 'solo', // 'solo' | 'duo'
+        currentQuestionIdx: 0,
+        activeQuestions: [],
+        answers: []
+      };
+
+      // ==================== REFERENSI DOM ====================
+      const dom = {
+        headerSubtitle: document.getElementById('headerSubtitle'),
+        btnChangeClassMapel: document.getElementById('btnChangeClassMapel'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIcon: document.getElementById('soundIcon'),
+        soundText: document.getElementById('soundText'),
+
+        btnStart: document.getElementById('btnStart'),
+        btnStartLabel: document.getElementById('btnStartLabel'),
+        btnStop: document.getElementById('btnStop'),
+        btnNext: document.getElementById('btnNext'),
+        btnNextLabel: document.getElementById('btnNextLabel'),
+        btnBack: document.getElementById('btnBack'),
+        btnBackLabel: document.getElementById('btnBackLabel'),
+        statusDot: document.getElementById('statusDot'),
+        statusText: document.getElementById('statusText'),
+
+        pauseOverlay: document.getElementById('pauseOverlay'),
+        overlayContinueBtn: document.getElementById('overlayContinueBtn'),
+        overlayRestartBtn: document.getElementById('overlayRestartBtn'),
+        overlayBackBtn: document.getElementById('overlayBackBtn'),
+
+        selectorScreen: document.getElementById('selectorScreen'),
+        bannerSelectionSummary: document.getElementById('bannerSelectionSummary'),
+        bannerMaxScoreHint: document.getElementById('bannerMaxScoreHint'),
+        classGrid: document.getElementById('classGrid'),
+        subjectStepHeading: document.getElementById('subjectStepHeading'),
+        subjectGrid: document.getElementById('subjectGrid'),
+        modeSoloBtn: document.getElementById('modeSoloBtn'),
+        modeDuoBtn: document.getElementById('modeDuoBtn'),
+        modeSoloBadge: document.getElementById('modeSoloBadge'),
+        modeDuoBadge: document.getElementById('modeDuoBadge'),
+        inputPlayer1: document.getElementById('inputPlayer1'),
+        inputPlayer2Wrap: document.getElementById('inputPlayer2Wrap'),
+        inputPlayer2: document.getElementById('inputPlayer2'),
+        selectedSetDetail: document.getElementById('selectedSetDetail'),
+        launchGameBtn: document.getElementById('launchGameBtn'),
+
+        gameScreen: document.getElementById('gameScreen'),
+        activeClassChip: document.getElementById('activeClassChip'),
+        activeSubjectChip: document.getElementById('activeSubjectChip'),
+        activeModeChip: document.getElementById('activeModeChip'),
+        activeTurnText: document.getElementById('activeTurnText'),
+
+        soloScoreboard: document.getElementById('soloScoreboard'),
+        soloCurrentScore: document.getElementById('soloCurrentScore'),
+        soloMaxScore: document.getElementById('soloMaxScore'),
+        soloPerQuestionScore: document.getElementById('soloPerQuestionScore'),
+        soloCorrectNum: document.getElementById('soloCorrectNum'),
+        soloTotalDenom: document.getElementById('soloTotalDenom'),
+
+        duoScoreboard: document.getElementById('duoScoreboard'),
+        duoBox1: document.getElementById('duoBox1'),
+        duoBox2: document.getElementById('duoBox2'),
+        duoLabel1: document.getElementById('duoLabel1'),
+        duoLabel2: document.getElementById('duoLabel2'),
+        duoTurnTag1: document.getElementById('duoTurnTag1'),
+        duoTurnTag2: document.getElementById('duoTurnTag2'),
+        duoScoreVal1: document.getElementById('duoScoreVal1'),
+        duoScoreVal2: document.getElementById('duoScoreVal2'),
+        duoPerQuestionScore: document.getElementById('duoPerQuestionScore'),
+
+        qNumBadge: document.getElementById('qNumBadge'),
+        qTopicBadge: document.getElementById('qTopicBadge'),
+        qPointBadge: document.getElementById('qPointBadge'),
+        qProgressBar: document.getElementById('qProgressBar'),
+        qPromptText: document.getElementById('qPromptText'),
+        qChoicesGrid: document.getElementById('qChoicesGrid'),
+
+        qFeedbackBox: document.getElementById('qFeedbackBox'),
+        qFeedbackIcon: document.getElementById('qFeedbackIcon'),
+        qFeedbackHeading: document.getElementById('qFeedbackHeading'),
+        qFeedbackPointsTag: document.getElementById('qFeedbackPointsTag'),
+        qFeedbackBody: document.getElementById('qFeedbackBody'),
+        qContinueBtn: document.getElementById('qContinueBtn'),
+        qContinueBtnLabel: document.getElementById('qContinueBtnLabel'),
+        qNumberStrip: document.getElementById('qNumberStrip'),
+
+        summaryView: document.getElementById('summaryView'),
+        summaryBadgeEmoji: document.getElementById('summaryBadgeEmoji'),
+        summaryContextPill: document.getElementById('summaryContextPill'),
+        summaryTitleText: document.getElementById('summaryTitleText'),
+        summarySubtitleText: document.getElementById('summarySubtitleText'),
+        summarySoloBlock: document.getElementById('summarySoloBlock'),
+        sumSoloScore: document.getElementById('sumSoloScore'),
+        sumSoloMax: document.getElementById('sumSoloMax'),
+        sumSoloFormula: document.getElementById('sumSoloFormula'),
+        sumSoloPct: document.getElementById('sumSoloPct'),
+        sumSoloCorrectInfo: document.getElementById('sumSoloCorrectInfo'),
+
+        summaryDuoBlock: document.getElementById('summaryDuoBlock'),
+        sumDuoWinnerTitle: document.getElementById('sumDuoWinnerTitle'),
+        sumDuoWinnerSub: document.getElementById('sumDuoWinnerSub'),
+        sumDuoRank1: document.getElementById('sumDuoRank1'),
+        sumDuoRank2: document.getElementById('sumDuoRank2'),
+        sumDuoName1: document.getElementById('sumDuoName1'),
+        sumDuoName2: document.getElementById('sumDuoName2'),
+        sumDuoScore1: document.getElementById('sumDuoScore1'),
+        sumDuoScore2: document.getElementById('sumDuoScore2'),
+        sumDuoDetail1: document.getElementById('sumDuoDetail1'),
+        sumDuoDetail2: document.getElementById('sumDuoDetail2'),
+
+        summaryItemList: document.getElementById('summaryItemList'),
+        sumReplayBtn: document.getElementById('sumReplayBtn'),
+        sumChangeClassMapelBtn: document.getElementById('sumChangeClassMapelBtn')
+      };
+
+      // ==================== FUNGSI BANTU ====================
+      function getSubjectMeta(subId) {
+        return SUBJECTS.find((s) => s.id === subId) || SUBJECTS[0];
+      }
+
+      function getClassMeta(clsId) {
+        return CLASSES.find((c) => c.id === clsId) || CLASSES[0];
+      }
+
+      function getQuestionsFor(clsId, subId) {
+        const clsBank = QUESTION_BANK[clsId] || {};
+        return clsBank[subId] || [];
+      }
+
+      function getMaxScoreForCurrentSet() {
+        return appState.activeQuestions.length * POINTS_PER_QUESTION;
+      }
+
+      function getPlayerLabel(slotIdx) {
+        if (appState.mode === 'solo') {
+          return (dom.inputPlayer1.value || '').trim() || 'Siswa 1';
+        }
+        if (slotIdx === 0) {
+          return (dom.inputPlayer1.value || '').trim() || 'Siswa 1';
+        }
+        return (dom.inputPlayer2.value || '').trim() || 'Siswa 2';
+      }
+
+      function getTurnSlot(qIdx) {
+        if (appState.mode === 'solo') return 0;
+        return qIdx % 2 === 0 ? 0 : 1;
+      }
+
+      function computeScores() {
+        let total = 0;
+        let correctTotal = 0;
+        let p1Score = 0;
+        let p2Score = 0;
+        let p1Correct = 0;
+        let p1Turns = 0;
+        let p2Correct = 0;
+        let p2Turns = 0;
+
+        appState.answers.forEach((entry, idx) => {
+          const slot = entry && typeof entry.slot === 'number' ? entry.slot : getTurnSlot(idx);
+          if (appState.mode === 'duo') {
+            if (slot === 0) p1Turns += 1;
+            else p2Turns += 1;
+          }
+          if (entry && entry.chosen !== null) {
+            const pts = entry.points || 0;
+            total += pts;
+            if (entry.isCorrect) correctTotal += 1;
+            if (slot === 0) {
+              p1Score += pts;
+              if (entry.isCorrect) p1Correct += 1;
+            } else {
+              p2Score += pts;
+              if (entry.isCorrect) p2Correct += 1;
+            }
+          }
+        });
+
+        return { total, correctTotal, p1Score, p2Score, p1Correct, p1Turns, p2Correct, p2Turns };
+      }
+
+      // ==================== RENDER PEMILIH KELAS & MAPEL ====================
+      function renderClassSelector() {
+        dom.classGrid.innerHTML = '';
+        CLASSES.forEach((cls) => {
+          const isSelected = cls.id === appState.selectedClass;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.className = isSelected
+            ? 'btn-touch rounded-2xl p-3.5 border-2 border-sky-600 bg-sky-600 text-white text-left shadow-md shadow-sky-200/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300'
+            : 'btn-touch rounded-2xl p-3.5 border-2 border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/50 text-slate-800 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300';
+
+          btn.innerHTML = `
+            <div class="font-display text-lg sm:text-xl font-bold">${cls.label}</div>
+            <div class="text-xs font-semibold ${isSelected ? 'text-sky-100' : 'text-slate-500'} mt-0.5">${cls.ageHint}</div>
+          `;
+
+          btn.addEventListener('click', () => {
+            AudioFX.click();
+            appState.selectedClass = cls.id;
+            renderSelectorScreen();
+          });
+
+          dom.classGrid.appendChild(btn);
+        });
+      }
+
+      function renderSubjectSelector() {
+        const clsMeta = getClassMeta(appState.selectedClass);
+        dom.subjectStepHeading.textContent = `Langkah 2: Pilih Mata Pelajaran untuk ${clsMeta.label}`;
+        dom.subjectGrid.innerHTML = '';
+
+        SUBJECTS.forEach((sub) => {
+          const qList = getQuestionsFor(appState.selectedClass, sub.id);
+          const count = qList.length;
+          const maxPts = count * POINTS_PER_QUESTION;
+          const isSelected = sub.id === appState.selectedSubject;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.setAttribute('aria-pressed', String(isSelected));
+          card.className = isSelected
+            ? 'btn-touch rounded-3xl p-4 border-2 border-emerald-600 bg-emerald-50/90 text-left shadow-sm ring-2 ring-emerald-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300'
+            : 'btn-touch rounded-3xl p-4 border-2 border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300';
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-2xl ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-800'} flex items-center justify-center text-xl">
+                ${sub.icon}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                ${count} Soal • Maks ${maxPts} Poin
+              </span>
+            </div>
+            <div class="font-display text-base sm:text-lg font-bold text-slate-900 mt-3">${sub.fullName}</div>
+            <div class="text-xs font-semibold ${isSelected ? 'text-emerald-800' : 'text-slate-500'} mt-0.5">
+              ${isSelected ? '✓ Mata pelajaran terpilih' : 'Klik untuk memilih'}
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            AudioFX.click();
+            appState.selectedSubject = sub.id;
+            renderSelectorScreen();
+          });
+
+          dom.subjectGrid.appendChild(card);
+        });
+      }
+
+      function syncModeSelector() {
+        const isDuo = appState.mode === 'duo';
+        if (!isDuo) {
+          dom.modeSoloBtn.className = 'btn-touch text-left rounded-2xl p-4 border-2 border-sky-500 bg-sky-50 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300';
+          dom.modeSoloBtn.setAttribute('aria-pressed', 'true');
+          dom.modeSoloBadge.className = 'px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-xs font-extrabold';
+          dom.modeSoloBadge.textContent = 'Aktif';
+
+          dom.modeDuoBtn.className = 'btn-touch text-left rounded-2xl p-4 border-2 border-slate-200 bg-white hover:border-emerald-400 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300';
+          dom.modeDuoBtn.setAttribute('aria-pressed', 'false');
+          dom.modeDuoBadge.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold';
+          dom.modeDuoBadge.textContent = '2 Siswa';
+
+          dom.inputPlayer2Wrap.classList.add('hidden');
+        } else {
+          dom.modeDuoBtn.className = 'btn-touch text-left rounded-2xl p-4 border-2 border-emerald-500 bg-emerald-50 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300';
+          dom.modeDuoBtn.setAttribute('aria-pressed', 'true');
+          dom.modeDuoBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold';
+          dom.modeDuoBadge.textContent = 'Aktif';
+
+          dom.modeSoloBtn.className = 'btn-touch text-left rounded-2xl p-4 border-2 border-slate-200 bg-white hover:border-sky-400 transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300';
+          dom.modeSoloBtn.setAttribute('aria-pressed', 'false');
+          dom.modeSoloBadge.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-extrabold';
+          dom.modeSoloBadge.textContent = '1 Siswa';
+
+          dom.inputPlayer2Wrap.classList.remove('hidden');
+        }
+      }
+
+      function renderSelectorScreen() {
+        renderClassSelector();
+        renderSubjectSelector();
+        syncModeSelector();
+
+        const clsMeta = getClassMeta(appState.selectedClass);
+        const subMeta = getSubjectMeta(appState.selectedSubject);
+        const qList = getQuestionsFor(appState.selectedClass, appState.selectedSubject);
+        const maxPts = qList.length * POINTS_PER_QUESTION;
+
+        dom.bannerSelectionSummary.textContent = `${clsMeta.label} • ${subMeta.name}`;
+        dom.bannerMaxScoreHint.textContent = `Skor Maksimal: ${maxPts} Poin (${qList.length} Soal)`;
+        dom.selectedSetDetail.innerHTML = `Set terpilih: <strong class="text-slate-900">${clsMeta.label} • ${subMeta.fullName}</strong> (${qList.length} Soal • Skor Maksimal ${maxPts} Poin)`;
+        dom.headerSubtitle.textContent = `${clsMeta.label} • ${subMeta.fullName} • Skor Maksimal ${maxPts} Poin`;
+      }
+
+      // ==================== KONTROL NAVIGASI & LAYAR ====================
+      function updateControlsAndScreen() {
+        dom.selectorScreen.classList.add('hidden');
+        dom.gameScreen.classList.add('hidden');
+        dom.pauseOverlay.classList.add('hidden');
+        dom.summaryView.classList.add('hidden');
+
+        if (appState.screen === 'selector') {
+          dom.selectorScreen.classList.remove('hidden');
+          dom.btnStart.disabled = false;
+          dom.btnStartLabel.textContent = 'MULAI';
+          dom.btnStop.disabled = true;
+          dom.btnNext.disabled = true;
+          dom.btnNextLabel.textContent = 'LANJUT';
+          dom.btnBack.disabled = true;
+          dom.btnBackLabel.textContent = 'KEMBALI';
+          dom.statusDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0';
+          dom.statusText.textContent = 'Pilih Kelas & Mapel lalu tekan MULAI';
+        } else if (appState.screen === 'playing') {
+          dom.gameScreen.classList.remove('hidden');
+          dom.btnStart.disabled = false;
+          dom.btnStartLabel.textContent = 'MULAI ULANG';
+          dom.btnStop.disabled = false;
+
+          const curAns = appState.answers[appState.currentQuestionIdx];
+          const isLast = appState.currentQuestionIdx === appState.activeQuestions.length - 1;
+          dom.btnNext.disabled = !(curAns && curAns.chosen !== null);
+          dom.btnNextLabel.textContent = isLast ? 'LANJUT KE REKAP' : 'LANJUT';
+
+          dom.btnBack.disabled = false;
+          if (appState.currentQuestionIdx > 0) {
+            dom.btnBackLabel.textContent = `KEMBALI (SOAL ${appState.currentQuestionIdx})`;
+            dom.statusText.textContent = `Sedang Bermain • Kembali: Soal ${appState.currentQuestionIdx}`;
+          } else {
+            dom.btnBackLabel.textContent = 'KEMBALI KE PILIHAN';
+            dom.statusText.textContent = 'Sedang Bermain (Soal 1) • Kembali: Pilih Kelas/Mapel';
+          }
+          dom.statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        } else if (appState.screen === 'paused') {
+          dom.pauseOverlay.classList.remove('hidden');
+          dom.btnStart.disabled = false;
+          dom.btnStartLabel.textContent = 'MULAI ULANG';
+          dom.btnStop.disabled = true;
+          dom.btnNext.disabled = false;
+          dom.btnNextLabel.textContent = 'LANJUT';
+          dom.btnBack.disabled = false;
+          dom.btnBackLabel.textContent = 'KEMBALI KE PILIHAN';
+          dom.statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+          dom.statusText.textContent = 'Status STOP (Dijeda) • Tekan LANJUT untuk meneruskan';
+        } else if (appState.screen === 'summary') {
+          dom.summaryView.classList.remove('hidden');
+          dom.btnStart.disabled = false;
+          dom.btnStartLabel.textContent = 'MULAI ULANG';
+          dom.btnStop.disabled = true;
+          dom.btnNext.disabled = true;
+          dom.btnNextLabel.textContent = 'LANJUT';
+          dom.btnBack.disabled = false;
+          dom.btnBackLabel.textContent = 'KEMBALI KE PILIHAN';
+          dom.statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+          dom.statusText.textContent = 'Selesai • Lihat Ringkasan Skor & Jawaban';
+        }
+      }
+
+      // ==================== RENDER ARENA PERMAINAN ====================
+      function renderScorePanel() {
+        const scores = computeScores();
+        const totalQ = appState.activeQuestions.length;
+        const maxScore = getMaxScoreForCurrentSet();
+        const curAns = appState.answers[appState.currentQuestionIdx];
+        const perQText = curAns && curAns.chosen !== null
+          ? `+${curAns.points} / ${POINTS_PER_QUESTION} Poin`
+          : `0 / ${POINTS_PER_QUESTION} Poin`;
+
+        if (appState.mode === 'solo') {
+          dom.soloScoreboard.classList.remove('hidden');
+          dom.duoScoreboard.classList.add('hidden');
+
+          dom.soloCurrentScore.textContent = scores.total;
+          dom.soloMaxScore.textContent = maxScore;
+          dom.soloPerQuestionScore.textContent = perQText;
+          dom.soloPerQuestionScore.className = curAns && curAns.isCorrect
+            ? 'font-display text-2xl sm:text-3xl font-bold text-emerald-700 mt-0.5'
+            : 'font-display text-2xl sm:text-3xl font-bold text-slate-700 mt-0.5';
+          dom.soloCorrectNum.textContent = scores.correctTotal;
+          dom.soloTotalDenom.textContent = `/${totalQ}`;
+        } else {
+          dom.soloScoreboard.classList.add('hidden');
+          dom.duoScoreboard.classList.remove('hidden');
+
+          const p1 = getPlayerLabel(0);
+          const p2 = getPlayerLabel(1);
+          const slot = curAns && typeof curAns.slot === 'number'
+            ? curAns.slot
+            : getTurnSlot(appState.currentQuestionIdx);
+
+          dom.duoLabel1.textContent = p1;
+          dom.duoLabel2.textContent = p2;
+          dom.duoScoreVal1.textContent = scores.p1Score;
+          dom.duoScoreVal2.textContent = scores.p2Score;
+          dom.duoPerQuestionScore.textContent = perQText;
+
+          document.querySelectorAll('.duo-max-lbl').forEach((lbl) => {
+            lbl.textContent = String(maxScore);
+          });
+
+          if (slot === 0) {
+            dom.duoBox1.className = 'rounded-2xl bg-sky-50 border-2 border-sky-500 ring-2 ring-sky-200 p-3.5 sm:p-4 transition-all';
+            dom.duoBox2.className = 'rounded-2xl bg-emerald-50/55 border-2 border-emerald-200 p-3.5 sm:p-4 opacity-85 transition-all';
+            dom.duoTurnTag1.classList.remove('hidden');
+            dom.duoTurnTag2.classList.add('hidden');
+          } else {
+            dom.duoBox2.className = 'rounded-2xl bg-emerald-50 border-2 border-emerald-500 ring-2 ring-emerald-200 p-3.5 sm:p-4 transition-all';
+            dom.duoBox1.className = 'rounded-2xl bg-sky-50/55 border-2 border-sky-200 p-3.5 sm:p-4 opacity-85 transition-all';
+            dom.duoTurnTag2.classList.remove('hidden');
+            dom.duoTurnTag1.classList.add('hidden');
+          }
+        }
+      }
+
+      function renderQuestionStrip() {
+        dom.qNumberStrip.innerHTML = '';
+        appState.activeQuestions.forEach((_, idx) => {
+          const ans = appState.answers[idx];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(idx + 1);
+          btn.setAttribute('aria-label', `Soal nomor ${idx + 1}`);
+
+          let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+          if (ans && ans.chosen !== null) {
+            cls = ans.isCorrect
+              ? 'bg-emerald-100 text-emerald-950 border-emerald-400 font-extrabold'
+              : 'bg-rose-100 text-rose-950 border-rose-300 font-extrabold';
+          }
+          const activeRing = idx === appState.currentQuestionIdx ? 'ring-2 ring-sky-600 border-sky-600 scale-105' : '';
+          btn.className = `btn-touch py-2 rounded-xl border text-xs sm:text-sm font-bold focus:outline-none ${cls} ${activeRing}`;
+
+          btn.addEventListener('click', () => {
+            if (appState.screen !== 'playing') return;
+            AudioFX.click();
+            appState.currentQuestionIdx = idx;
+            renderQuestionView();
+            updateControlsAndScreen();
+          });
+
+          dom.qNumberStrip.appendChild(btn);
+        });
+      }
+
+      function renderQuestionView() {
+        const clsMeta = getClassMeta(appState.selectedClass);
+        const subMeta = getSubjectMeta(appState.selectedSubject);
+        const qItem = appState.activeQuestions[appState.currentQuestionIdx];
+        const ans = appState.answers[appState.currentQuestionIdx];
+        const totalQ = appState.activeQuestions.length;
+        const maxPts = getMaxScoreForCurrentSet();
+        const isAnswered = Boolean(ans && ans.chosen !== null);
+        const isLast = appState.currentQuestionIdx === totalQ - 1;
+
+        const slot = ans && typeof ans.slot === 'number' ? ans.slot : getTurnSlot(appState.currentQuestionIdx);
+        const responderName = getPlayerLabel(slot);
+
+        dom.headerSubtitle.textContent = `${clsMeta.label} • ${subMeta.fullName} • Skor Maksimal ${maxPts} Poin`;
+        dom.activeClassChip.textContent = clsMeta.label;
+        dom.activeSubjectChip.textContent = `${subMeta.icon} ${subMeta.fullName}`;
+        dom.activeModeChip.textContent = appState.mode === 'duo' ? 'Mode 2 Pemain' : 'Mode 1 Pemain';
+        dom.activeTurnText.textContent = appState.mode === 'duo'
+          ? (isAnswered ? `Dijawab oleh: ${responderName}` : `Giliran: ${responderName}`)
+          : `Peserta: ${responderName}`;
+
+        dom.qNumBadge.textContent = `Soal ${appState.currentQuestionIdx + 1} / ${totalQ}`;
+        dom.qTopicBadge.textContent = qItem.topic;
+        dom.qPointBadge.textContent = `+${POINTS_PER_QUESTION} Poin`;
+        dom.qProgressBar.style.width = `${((appState.currentQuestionIdx + 1) / totalQ) * 100}%`;
+        dom.qPromptText.textContent = qItem.q;
+
+        dom.qChoicesGrid.innerHTML = '';
+        ['A', 'B', 'C', 'D'].forEach((optKey) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isAnswered;
+
+          let cardStyle = 'bg-white hover:bg-sky-50/60 border-slate-200 hover:border-sky-400 text-slate-800';
+          let keyStyle = 'bg-slate-100 text-slate-800';
+
+          if (isAnswered) {
+            if (optKey === ans.chosen && ans.isCorrect) {
+              cardStyle = 'choice-correct text-emerald-950';
+              keyStyle = 'bg-emerald-600 text-white';
+            } else if (optKey === ans.chosen && !ans.isCorrect) {
+              cardStyle = 'choice-wrong text-rose-950';
+              keyStyle = 'bg-rose-600 text-white';
+            } else if (optKey === qItem.correct) {
+              cardStyle = 'choice-reveal text-emerald-950';
+              keyStyle = 'bg-emerald-600 text-white';
+            } else {
+              cardStyle = 'bg-white border-slate-200 text-slate-600 choice-dimmed';
+            }
+          }
+
+          btn.className = `choice-card btn-touch text-left rounded-3xl p-4 sm:p-5 border-2 flex items-start gap-3.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${cardStyle}`;
+          btn.innerHTML = `
+            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl font-display text-base sm:text-lg font-bold flex items-center justify-center shrink-0 ${keyStyle}">
+              ${optKey}
+            </span>
+            <span class="text-sm sm:text-base font-bold leading-relaxed pt-1">
+              ${qItem.options[optKey]}
+            </span>
+          `;
+
+          btn.addEventListener('click', () => onChoicePicked(optKey, btn));
+          dom.qChoicesGrid.appendChild(btn);
+        });
+
+        if (!isAnswered) {
+          dom.qFeedbackBox.className = 'rounded-3xl border-2 border-slate-200 bg-slate-50/90 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all';
+          dom.qFeedbackIcon.textContent = '💡';
+          dom.qFeedbackHeading.textContent = appState.mode === 'duo'
+            ? `Giliran ${responderName} memilih jawaban`
+            : 'Pilih jawaban A, B, C, atau D';
+          dom.qFeedbackPointsTag.classList.add('hidden');
+          dom.qFeedbackBody.textContent = `Jawaban benar bernilai +${POINTS_PER_QUESTION} poin. Setelah memilih, kamu bisa menekan LANJUT.`;
+          dom.qContinueBtn.disabled = true;
+          dom.qContinueBtnLabel.textContent = isLast ? 'LIHAT RINGKASAN' : 'LANJUT';
+        } else {
+          const earned = ans.points || 0;
+          if (ans.isCorrect) {
+            dom.qFeedbackBox.className = 'rounded-3xl border-2 border-emerald-300 bg-emerald-50/90 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all';
+            dom.qFeedbackIcon.textContent = '✅';
+            dom.qFeedbackHeading.textContent = `Benar (${qItem.correct}) — ${responderName} mendapat +${earned} Poin`;
+            dom.qFeedbackPointsTag.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold';
+            dom.qFeedbackPointsTag.textContent = `+${earned} Poin`;
+            dom.qFeedbackPointsTag.classList.remove('hidden');
+          } else {
+            dom.qFeedbackBox.className = 'rounded-3xl border-2 border-rose-200 bg-rose-50/85 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all';
+            dom.qFeedbackIcon.textContent = '📘';
+            dom.qFeedbackHeading.textContent = `Pilihan ${ans.chosen} • Jawaban Tepat: ${qItem.correct} (+0 Poin)`;
+            dom.qFeedbackPointsTag.className = 'px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold';
+            dom.qFeedbackPointsTag.textContent = '+0 Poin';
+            dom.qFeedbackPointsTag.classList.remove('hidden');
+          }
+          dom.qFeedbackBody.textContent = qItem.explain;
+          dom.qContinueBtn.disabled = false;
+          dom.qContinueBtnLabel.textContent = isLast ? 'LIHAT RINGKASAN' : 'LANJUT';
+        }
+
+        renderScorePanel();
+        renderQuestionStrip();
+      }
+
+      function onChoicePicked(letter, btnEl) {
+        if (appState.screen !== 'playing') return;
+        const cur = appState.answers[appState.currentQuestionIdx];
+        if (cur && cur.chosen !== null) return;
+
+        const qItem = appState.activeQuestions[appState.currentQuestionIdx];
+        const isCorrect = letter === qItem.correct;
+        const points = isCorrect ? POINTS_PER_QUESTION : 0;
+        const slot = getTurnSlot(appState.currentQuestionIdx);
+
+        appState.answers[appState.currentQuestionIdx] = {
+          chosen: letter,
+          isCorrect,
+          points,
+          slot
+        };
+
+        if (isCorrect) {
+          AudioFX.correct();
+        } else {
+          AudioFX.wrong();
+          btnEl.classList.add('animate-shake');
+        }
+
+        renderQuestionView();
+        updateControlsAndScreen();
+      }
+
+      // ==================== RINGKASAN AKHIR ====================
+      function renderSummaryScreen() {
+        const clsMeta = getClassMeta(appState.selectedClass);
+        const subMeta = getSubjectMeta(appState.selectedSubject);
+        const totalQ = appState.activeQuestions.length;
+        const maxScore = getMaxScoreForCurrentSet();
+        const scores = computeScores();
+
+        dom.summaryContextPill.textContent = `Ringkasan Hasil • ${clsMeta.label} • ${subMeta.fullName}`;
+        dom.sumSoloMax.textContent = maxScore;
+        dom.sumSoloFormula.textContent = `${totalQ} Soal × ${POINTS_PER_QUESTION} Poin`;
+
+        if (appState.mode === 'solo') {
+          dom.summarySoloBlock.classList.remove('hidden');
+          dom.summaryDuoBlock.classList.add('hidden');
+
+          const pct = maxScore > 0 ? Math.round((scores.total / maxScore) * 100) : 0;
+          const playerName = getPlayerLabel(0);
+
+          dom.sumSoloScore.textContent = scores.total;
+          dom.sumSoloPct.textContent = `${pct}%`;
+          dom.sumSoloCorrectInfo.textContent = `${scores.correctTotal}/${totalQ} Soal Benar`;
+
+          if (scores.total === maxScore) {
+            dom.summaryBadgeEmoji.textContent = '👑';
+            dom.summaryTitleText.textContent = `Luar Biasa, ${playerName}! Skor Maksimal!`;
+            dom.summarySubtitleText.textContent = `Kamu meraih ${scores.total} dari ${maxScore} poin maksimal pada ${clsMeta.label} (${subMeta.name}).`;
+          } else if (pct >= 70) {
+            dom.summaryBadgeEmoji.textContent = '🏆';
+            dom.summaryTitleText.textContent = `Hebat Sekali, ${playerName}!`;
+            dom.summarySubtitleText.textContent = `Kamu memperoleh ${scores.total} dari ${maxScore} poin maksimal (${pct}%). Terus pertahankan semangat belajarmu!`;
+          } else {
+            dom.summaryBadgeEmoji.textContent = '🌟';
+            dom.summaryTitleText.textContent = `Bagus, ${playerName}! Petualangan Selesai!`;
+            dom.summarySubtitleText.textContent = `Kamu memperoleh ${scores.total} dari ${maxScore} poin maksimal (${pct}%). Periksa penjelasan tiap soal untuk memperkuat pemahaman.`;
+          }
+        } else {
+          dom.summarySoloBlock.classList.add('hidden');
+          dom.summaryDuoBlock.classList.remove('hidden');
+
+          const p1 = getPlayerLabel(0);
+          const p2 = getPlayerLabel(1);
+
+          dom.sumDuoName1.textContent = p1;
+          dom.sumDuoName2.textContent = p2;
+          dom.sumDuoScore1.textContent = scores.p1Score;
+          dom.sumDuoScore2.textContent = scores.p2Score;
+          dom.sumDuoDetail1.textContent = `Benar ${scores.p1Correct} dari ${scores.p1Turns} giliran • Maks. ${maxScore} poin`;
+          dom.sumDuoDetail2.textContent = `Benar ${scores.p2Correct} dari ${scores.p2Turns} giliran • Maks. ${maxScore} poin`;
+
+          document.querySelectorAll('.sum-duo-max-lbl').forEach((lbl) => {
+            lbl.textContent = String(maxScore);
+          });
+
+          if (scores.p1Score > scores.p2Score) {
+            dom.summaryBadgeEmoji.textContent = '🥇';
+            dom.summaryTitleText.textContent = `Pemenang: ${p1}!`;
+            dom.summarySubtitleText.textContent = `${p1} unggul dengan ${scores.p1Score} poin melawan ${p2} (${scores.p2Score} poin) dari skor maksimal ${maxScore} poin.`;
+            dom.sumDuoWinnerTitle.textContent = `🥇 Peringkat 1: ${p1} (${scores.p1Score} Poin) • Peringkat 2: ${p2} (${scores.p2Score} Poin)`;
+            dom.sumDuoRank1.textContent = '🥇 Peringkat 1';
+            dom.sumDuoRank2.textContent = '🥈 Peringkat 2';
+          } else if (scores.p2Score > scores.p1Score) {
+            dom.summaryBadgeEmoji.textContent = '🥇';
+            dom.summaryTitleText.textContent = `Pemenang: ${p2}!`;
+            dom.summarySubtitleText.textContent = `${p2} unggul dengan ${scores.p2Score} poin melawan ${p1} (${scores.p1Score} poin) dari skor maksimal ${maxScore} poin.`;
+            dom.sumDuoWinnerTitle.textContent = `🥇 Peringkat 1: ${p2} (${scores.p2Score} Poin) • Peringkat 2: ${p1} (${scores.p1Score} Poin)`;
+            dom.sumDuoRank2.textContent = '🥇 Peringkat 1';
+            dom.sumDuoRank1.textContent = '🥈 Peringkat 2';
+          } else {
+            dom.summaryBadgeEmoji.textContent = '🤝';
+            dom.summaryTitleText.textContent = 'Hasil Seri yang Seru!';
+            dom.summarySubtitleText.textContent = `${p1} dan ${p2} sama-sama meraih ${scores.p1Score} poin dari skor maksimal ${maxScore} poin.`;
+            dom.sumDuoWinnerTitle.textContent = `🤝 Peringkat Bersama: ${p1} & ${p2} (${scores.p1Score} Poin)`;
+            dom.sumDuoRank1.textContent = '🏅 Peringkat 1';
+            dom.sumDuoRank2.textContent = '🏅 Peringkat 1';
+          }
+          dom.sumDuoWinnerSub.textContent = `Skor maksimal tiap siswa pada set ini adalah ${maxScore} poin.`;
+        }
+
+        dom.summaryItemList.innerHTML = '';
+        appState.activeQuestions.forEach((item, idx) => {
+          const ans = appState.answers[idx];
+          const answered = Boolean(ans && ans.chosen !== null);
+          const right = Boolean(answered && ans.isCorrect);
+          const pts = answered ? ans.points : 0;
+          const slot = ans && typeof ans.slot === 'number' ? ans.slot : getTurnSlot(idx);
+          const who = appState.mode === 'duo' ? ` • ${getPlayerLabel(slot)}` : '';
+
+          let boxCls = 'bg-slate-50 border-slate-200';
+          let pill = '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-extrabold">Belum Dijawab • 0 Poin</span>';
+
+          if (right) {
+            boxCls = 'bg-emerald-50/80 border-emerald-300';
+            pill = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold">Benar • +${pts} Poin</span>`;
+          } else if (answered) {
+            boxCls = 'bg-rose-50/80 border-rose-200';
+            pill = `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">Kurang Tepat • +0 Poin</span>`;
+          }
+
+          const card = document.createElement('div');
+          card.className = `rounded-2xl border-2 p-3.5 space-y-1.5 ${boxCls}`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold text-slate-900">Soal ${idx + 1}${who}</span>
+              ${pill}
+            </div>
+            <p class="text-xs font-semibold text-slate-700">${item.q}</p>
+            <div class="text-xs font-bold text-slate-600 pt-0.5">
+              Jawaban: <span class="text-slate-900">${answered ? ans.chosen : '-'}</span>
+              <span class="mx-1 text-slate-300">|</span>
+              Kunci: <span class="text-emerald-700">${item.correct}</span>
+            </div>
+          `;
+          dom.summaryItemList.appendChild(card);
+        });
+      }
+
+      // ==================== AKSI KONTROL ====================
+      function startSelectedSet() {
+        const list = getQuestionsFor(appState.selectedClass, appState.selectedSubject);
+        if (!list.length) return;
+
+        AudioFX.click();
+        appState.activeQuestions = list.slice();
+        appState.currentQuestionIdx = 0;
+        appState.answers = list.map((_, idx) => ({
+          chosen: null,
+          isCorrect: null,
+          points: 0,
+          slot: getTurnSlot(idx)
+        }));
+        appState.screen = 'playing';
+        updateControlsAndScreen();
+        renderQuestionView();
+      }
+
+      function stopCurrentSession() {
+        if (appState.screen !== 'playing') return;
+        AudioFX.pause();
+        appState.screen = 'paused';
+        updateControlsAndScreen();
+      }
+
+      function continueSession() {
+        if (appState.screen === 'paused') {
+          AudioFX.click();
+          appState.screen = 'playing';
+          updateControlsAndScreen();
+          renderQuestionView();
+          return;
+        }
+
+        if (appState.screen === 'playing') {
+          const cur = appState.answers[appState.currentQuestionIdx];
+          if (!cur || cur.chosen === null) return;
+
+          AudioFX.click();
+          if (appState.currentQuestionIdx < appState.activeQuestions.length - 1) {
+            appState.currentQuestionIdx += 1;
+            renderQuestionView();
+            updateControlsAndScreen();
+          } else {
+            appState.screen = 'summary';
+            AudioFX.complete();
+            updateControlsAndScreen();
+            renderSummaryScreen();
+          }
+        }
+      }
+
+      function goBackNavigation() {
+        AudioFX.click();
+        if (appState.screen === 'playing') {
+          if (appState.currentQuestionIdx > 0) {
+            appState.currentQuestionIdx -= 1;
+            renderQuestionView();
+            updateControlsAndScreen();
+          } else {
+            returnToSelector();
+          }
+        } else if (appState.screen === 'paused' || appState.screen === 'summary') {
+          returnToSelector();
+        }
+      }
+
+      function returnToSelector() {
+        appState.screen = 'selector';
+        renderSelectorScreen();
+        updateControlsAndScreen();
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      dom.modeSoloBtn.addEventListener('click', () => {
+        AudioFX.click();
+        appState.mode = 'solo';
+        syncModeSelector();
+      });
+
+      dom.modeDuoBtn.addEventListener('click', () => {
+        AudioFX.click();
+        appState.mode = 'duo';
+        syncModeSelector();
+      });
+
+      dom.btnStart.addEventListener('click', startSelectedSet);
+      dom.launchGameBtn.addEventListener('click', startSelectedSet);
+      dom.overlayRestartBtn.addEventListener('click', startSelectedSet);
+      dom.sumReplayBtn.addEventListener('click', startSelectedSet);
+
+      dom.btnStop.addEventListener('click', stopCurrentSession);
+
+      dom.btnNext.addEventListener('click', continueSession);
+      dom.qContinueBtn.addEventListener('click', continueSession);
+      dom.overlayContinueBtn.addEventListener('click', continueSession);
+
+      dom.btnBack.addEventListener('click', goBackNavigation);
+      dom.overlayBackBtn.addEventListener('click', goBackNavigation);
+
+      dom.btnChangeClassMapel.addEventListener('click', () => {
+        AudioFX.click();
+        returnToSelector();
+      });
+      dom.sumChangeClassMapelBtn.addEventListener('click', () => {
+        AudioFX.click();
+        returnToSelector();
+      });
+
+      dom.soundToggleBtn.addEventListener('click', () => {
+        AudioFX.muted = !AudioFX.muted;
+        if (AudioFX.muted) {
+          dom.soundIcon.textContent = '🔇';
+          dom.soundText.textContent = 'Suara Mati';
+          dom.soundToggleBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          dom.soundIcon.textContent = '🔊';
+          dom.soundText.textContent = 'Suara Nyala';
+          dom.soundToggleBtn.setAttribute('aria-pressed', 'false');
+          AudioFX.play(659.25, 0.12, 0, 'sine', 0.08);
+        }
+      });
+
+      // Inisialisasi awal
+      renderSelectorScreen();
+      updateControlsAndScreen();
+    })();
+  </script>
+</body>
+</html>
